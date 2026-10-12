@@ -1,0 +1,220 @@
+---- Ejercicio 1
+--CREATE OR ALTER PROCEDURE dbo.usp_usuarios_por_plan
+--AS
+--BEGIN
+--    SET NOCOUNT ON;
+--
+--    SELECT 
+--        plan_suscripcion,
+--        COUNT(*) AS usuarios
+--    FROM dbo.usuarios
+--    GROUP BY plan_suscripcion
+--    ORDER BY usuarios DESC;
+--END;
+--GO
+--EXEC dbo.usp_usuarios_por_plan;
+---- Ejercicio 2
+--CREATE OR ALTER PROCEDURE dbo.usp_canciones_de_artista
+--    @nombre_artista nvarchar(100)
+--AS
+--BEGIN
+--    SET NOCOUNT ON;
+--
+--    SELECT 
+--        c.titulo,
+--        c.duracion_seg,
+--        c.fecha_lanzamiento
+--    FROM dbo.canciones AS c
+--    JOIN dbo.artistas AS a ON a.artista_id = c.artista_id
+--    WHERE a.nombre = @nombre_artista
+--    ORDER BY c.fecha_lanzamiento ASC;
+--END;
+--GO
+--EXEC dbo.usp_canciones_de_artista @nombre_artista = N'MC Brisa';
+--EXEC dbo.usp_canciones_de_artista @nombre_artista = N'Los Planetas';
+---- Ejercicio 4
+--CREATE OR ALTER PROCEDURE dbo.usp_altas_desde
+--    @desde date,
+--    @pais  char(2) = NULL
+--AS
+--BEGIN
+--    SET NOCOUNT ON;
+--    SELECT 
+--        nombre_usuario,
+--        pais,
+--        plan_suscripcion,
+--        fecha_alta
+--    FROM dbo.usuarios
+--    WHERE fecha_alta >= @desde
+--      AND (@pais IS NULL OR pais = @pais)
+--    ORDER BY fecha_alta ASC, nombre_usuario ASC;
+--END;
+--GO
+--EXEC dbo.usp_altas_desde @desde = '2026-01-01';
+--EXEC dbo.usp_altas_desde @desde = '2026-01-01', @pais = 'ES';
+---- Ejercicio 5
+--CREATE OR ALTER PROCEDURE dbo.usp_actividad_usuario
+--    @nombre_usuario  nvarchar(50),
+--    @reproducciones  int           OUTPUT,
+--    @minutos         decimal(5,1)  OUTPUT
+--AS
+--BEGIN
+--    SET NOCOUNT ON;
+--    SELECT 
+--        @reproducciones = ISNULL(COUNT(r.reproduccion_id), 0),
+--        @minutos        = ISNULL(CAST(ROUND(SUM(r.segundos_escuchados) / 60.0, 1) AS decimal(5,1)), 0.0)
+--    FROM dbo.usuarios AS u
+--    LEFT JOIN dbo.reproducciones AS r 
+--        ON r.usuario_id = u.usuario_id 
+--       AND r.tipo_contenido = N'Canción' 
+--       AND r.segundos_escuchados >= 30
+--    WHERE u.nombre_usuario = @nombre_usuario;
+--END;
+--GO
+--DECLARE @rep_alex int, @min_alex decimal(5,1);
+--EXEC dbo.usp_actividad_usuario @nombre_usuario = N'alexbeats', @reproducciones = @rep_alex OUTPUT, @minutos = @min_alex OUTPUT;
+--SELECT @rep_alex AS reproducciones, @min_alex AS minutos;
+--DECLARE @rep_vale int, @min_vale decimal(5,1);
+--EXEC dbo.usp_actividad_usuario @nombre_usuario = N'vale_indie', @reproducciones = @rep_vale OUTPUT, @minutos = @min_vale OUTPUT;
+--SELECT @rep_vale AS reproducciones, @min_vale AS minutos;
+--DECLARE @rep_fan int, @min_fan decimal(5,1);
+--EXEC dbo.usp_actividad_usuario @nombre_usuario = N'fantasma', @reproducciones = @rep_fan OUTPUT, @minutos = @min_fan OUTPUT;
+--SELECT @rep_fan AS reproducciones, @min_fan AS minutos;
+---- Ejercicio 6
+--CREATE OR ALTER PROCEDURE dbo.usp_segmento_usuario
+--    @nombre_usuario nvarchar(50),
+--    @desde          datetime2(0),
+--    @hasta          datetime2(0)
+--AS
+--BEGIN
+--    SET NOCOUNT ON;
+--    IF NOT EXISTS (SELECT 1 FROM dbo.usuarios WHERE nombre_usuario = @nombre_usuario)
+--    BEGIN
+--        PRINT N'Usuario no encontrado: ' + @nombre_usuario;
+--        RETURN 1;
+--    END
+--    DECLARE @minutos decimal(5,1);
+--    SELECT 
+--        @minutos = ISNULL(CAST(ROUND(SUM(r.segundos_escuchados) / 60.0, 1) AS decimal(5,1)), 0.0)
+--    FROM dbo.usuarios AS u
+--    LEFT JOIN dbo.reproducciones AS r 
+--        ON r.usuario_id = u.usuario_id
+--       AND r.tipo_contenido = N'Canción'
+--       AND r.segundos_escuchados >= 30
+--       AND r.fecha_hora >= @desde 
+--       AND r.fecha_hora < @hasta
+--    WHERE u.nombre_usuario = @nombre_usuario;
+--    DECLARE @segmento nvarchar(20);
+--    IF @minutos >= 10.0
+--        SET @segmento = N'Intensivo';
+--    ELSE IF @minutos >= 6.0
+--        SET @segmento = N'Habitual';
+--    ELSE IF @minutos > 0.0
+--        SET @segmento = N'Ocasional';
+--    ELSE
+--        SET @segmento = N'Sin actividad';
+--    SELECT 
+--        @nombre_usuario AS nombre_usuario,
+--        @minutos        AS minutos,
+--        @segmento       AS segmento;
+--    RETURN 0;
+--END;
+--GO
+--DECLARE @rc int;
+--EXEC @rc = dbo.usp_segmento_usuario @nombre_usuario = N'lucia.m', @desde = '2026-09-16', @hasta = '2026-09-23';
+--EXEC @rc = dbo.usp_segmento_usuario @nombre_usuario = N'marta_rock', @desde = '2026-09-16', @hasta = '2026-09-23';
+--EXEC @rc = dbo.usp_segmento_usuario @nombre_usuario = N'sofi.trap', @desde = '2026-09-16', @hasta = '2026-09-23';
+--EXEC @rc = dbo.usp_segmento_usuario @nombre_usuario = N'vale_indie', @desde = '2026-09-16', @hasta = '2026-09-23';
+--EXEC @rc = dbo.usp_segmento_usuario @nombre_usuario = N'fantasma', @desde = '2026-09-16', @hasta = '2026-09-23';
+---- Ejercicio 7
+--CREATE OR ALTER PROCEDURE dbo.usp_cifras_por_dia
+--    @desde date,
+--    @hasta date
+--AS
+--BEGIN
+--    SET NOCOUNT ON;
+--    DECLARE @Resultado TABLE (
+--        dia            date         PRIMARY KEY,
+--        reproducciones int          NOT NULL,
+--        minutos        decimal(5,1) NOT NULL
+--    );
+--    DECLARE @dia_actual date = @desde;
+--    DECLARE @dia_siguiente date;
+--    DECLARE @rep int, @min decimal(5,1);
+--    WHILE @dia_actual < @hasta
+--    BEGIN
+--        SET @dia_siguiente = DATEADD(day, 1, @dia_actual);
+--        EXEC dbo.usp_cifras_periodo 
+--            @desde = @dia_actual, 
+--            @hasta = @dia_siguiente, 
+--            @reproducciones = @rep OUTPUT, 
+--            @minutos = @min OUTPUT;
+--        INSERT INTO @Resultado (dia, reproducciones, minutos)
+--        VALUES (@dia_actual, ISNULL(@rep, 0), ISNULL(@min, 0.0));
+--        SET @dia_actual = @dia_siguiente;
+--    END
+--    SELECT dia, reproducciones, minutos
+--    FROM @Resultado
+--    ORDER BY dia ASC;
+--END;
+--GO
+--EXEC dbo.usp_cifras_por_dia @desde = '2026-09-20', @hasta = '2026-09-25';
+---- Ejercicio 8
+--DROP TABLE IF EXISTS #pasos;
+--CREATE TABLE #pasos (
+--    paso   int           NOT NULL PRIMARY KEY,
+--    texto  nvarchar(30)  NOT NULL
+--);
+--BEGIN TRY
+--    INSERT INTO #pasos (paso, texto) VALUES (1, N'inicio');
+--    INSERT INTO #pasos (paso, texto) VALUES (2, NULL);
+--    INSERT INTO #pasos (paso, texto) VALUES (3, N'después del fallo');
+--END TRY
+--BEGIN CATCH
+--    INSERT INTO #pasos (paso, texto) VALUES (4, N'en el CATCH');
+--    IF ERROR_NUMBER() = 2627
+--        INSERT INTO #pasos (paso, texto) VALUES (5, N'clave duplicada');
+--        INSERT INTO #pasos (paso, texto) VALUES (6, N'¿y esta?');
+--END CATCH;
+--INSERT INTO #pasos (paso, texto) VALUES (7, N'fin del script');
+--SELECT paso, texto FROM #pasos ORDER BY paso;
+---- Ejercicio 9
+--CREATE OR ALTER PROCEDURE dbo.usp_alta_artista
+--    @nombre     nvarchar(100),
+--    @pais       char(2),
+--    @genero     nvarchar(50),
+--    @artista_id int OUTPUT
+--AS
+--BEGIN
+--    SET NOCOUNT ON;
+--    DECLARE @genero_id int;
+--    SELECT @genero_id = genero_id FROM dbo.generos WHERE nombre = @genero;
+--    IF @genero_id IS NULL
+--    BEGIN
+--        THROW 50010, N'El género indicado no existe.', 1;
+--    END
+--    IF EXISTS (SELECT 1 FROM dbo.artistas WHERE nombre = @nombre)
+--    BEGIN
+--        THROW 50011, N'Ya existe un artista con ese nombre.', 1;
+--    END
+--    SELECT @artista_id = ISNULL(MAX(artista_id), 0) + 1 FROM dbo.artistas;
+--    INSERT INTO dbo.artistas (artista_id, nombre, pais, genero_id)
+--    VALUES (@artista_id, @nombre, @pais, @genero_id);
+--END;
+--GO
+--
+--DECLARE @id1 int;
+--BEGIN TRY
+--    EXEC dbo.usp_alta_artista @nombre = N'Aurora Boreal', @pais = 'ES', @genero = N'Synthwave', @artista_id = @id1 OUTPUT;
+--END TRY
+--BEGIN CATCH
+--    PRINT ERROR_MESSAGE();
+--END CATCH;
+--
+--DECLARE @id3 int;
+--BEGIN TRY
+--    EXEC dbo.usp_alta_artista @nombre = N'Aurora Boreal', @pais = 'ES', @genero = N'House', @artista_id = @id3 OUTPUT;
+--END TRY
+--BEGIN CATCH
+--    PRINT ERROR_MESSAGE();
+--END CATCH;

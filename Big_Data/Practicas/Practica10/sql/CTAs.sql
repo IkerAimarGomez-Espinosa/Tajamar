@@ -1,0 +1,337 @@
+---- Ejercicio 1
+--IF OBJECT_ID('dbo.artistas_copia', 'U') IS NOT NULL
+--    DROP TABLE dbo.artistas_copia;
+--
+--SELECT *
+--INTO dbo.artistas_copia
+--FROM dbo.artistas;
+--
+--SELECT COUNT(*) AS total_artistas FROM dbo.artistas_copia;
+--
+---- Ejercicio 2
+--IF OBJECT_ID('dbo.usuarios_latam', 'U') IS NOT NULL
+--    DROP TABLE dbo.usuarios_latam;
+--
+--SELECT 
+--    usuario_id,
+--    nombre_usuario,
+--    pais,
+--    plan_suscripcion
+--INTO dbo.usuarios_latam
+--FROM dbo.usuarios
+--WHERE pais IN ('MX', 'AR', 'CO', 'PR');
+--
+--SELECT * 
+--FROM dbo.usuarios_latam
+--ORDER BY pais, nombre_usuario;
+--
+---- Ejercicio 3
+--IF OBJECT_ID('dbo.stg_usuarios_2309', 'U') IS NOT NULL
+--    DROP TABLE dbo.stg_usuarios_2309;
+--
+--SELECT *
+--INTO dbo.stg_usuarios_2309
+--FROM dbo.usuarios
+--WHERE 1 = 0;
+--
+--SELECT COUNT(*) AS filas FROM dbo.stg_usuarios_2309;
+--
+--SELECT COLUMN_NAME
+--FROM INFORMATION_SCHEMA.COLUMNS
+--WHERE TABLE_NAME = 'stg_usuarios_2309'
+--ORDER BY ORDINAL_POSITION;
+--
+---- Ejercicio 4
+--IF OBJECT_ID('dbo.anuncios_emitidos', 'U') IS NOT NULL
+--    DROP TABLE dbo.anuncios_emitidos;
+--
+--SELECT 
+--    reproduccion_id,
+--    usuario_id,
+--    fecha_hora,
+--    dispositivo
+--INTO dbo.anuncios_emitidos
+--FROM dbo.reproducciones
+--WHERE tipo_contenido = N'Anuncio';
+--
+--SELECT * 
+--FROM dbo.anuncios_emitidos
+--ORDER BY reproduccion_id;
+--
+---- Ejercicio 5
+--IF OBJECT_ID('dbo.cruce_paises', 'U') IS NOT NULL
+--    DROP TABLE dbo.cruce_paises;
+--
+--SELECT 
+--    u.pais AS pais_usuario,
+--    a.pais AS pais_artista,
+--    COUNT(*) AS reproducciones
+--INTO dbo.cruce_paises
+--FROM dbo.reproducciones AS r
+--JOIN dbo.usuarios AS u ON u.usuario_id = r.usuario_id
+--JOIN dbo.canciones AS c ON c.cancion_id = r.cancion_id
+--JOIN dbo.artistas AS a ON a.artista_id = c.artista_id
+--WHERE r.tipo_contenido = N'Canción'
+--  AND r.segundos_escuchados >= 30
+--GROUP BY u.pais, a.pais;
+--
+--SELECT TOP 5 
+--    pais_usuario, 
+--    pais_artista, 
+--    reproducciones
+--FROM dbo.cruce_paises
+--ORDER BY reproducciones DESC, pais_usuario ASC, pais_artista ASC;
+--
+---- Ejercicio 6
+--IF OBJECT_ID('dbo.canciones_ficha', 'U') IS NOT NULL
+--    DROP TABLE dbo.canciones_ficha;
+--
+--SELECT 
+--    cancion_id,
+--    titulo,
+--    CAST(ROUND(duracion_seg / 60.0, 1) AS decimal(4,1)) AS duracion_min,
+--    CAST(
+--        CASE 
+--            WHEN duracion_seg >= 300 THEN N'Larga'
+--            WHEN duracion_seg BETWEEN 180 AND 299 THEN N'Media'
+--            ELSE N'Corta'
+--        END AS nvarchar(10)
+--    ) AS categoria
+--INTO dbo.canciones_ficha
+--FROM dbo.canciones;
+--
+--SELECT 
+--    COLUMN_NAME,
+--    DATA_TYPE,
+--    CHARACTER_MAXIMUM_LENGTH,
+--    NUMERIC_PRECISION,
+--    NUMERIC_SCALE
+--FROM INFORMATION_SCHEMA.COLUMNS
+--WHERE TABLE_NAME = 'canciones_ficha'
+--ORDER BY ORDINAL_POSITION;
+--
+--SELECT 
+--    categoria,
+--    COUNT(*) AS canciones
+--FROM dbo.canciones_ficha
+--GROUP BY categoria
+--ORDER BY categoria;
+--
+---- Ejercicio 7
+--IF OBJECT_ID('dbo.seguimiento_lanzamientos', 'U') IS NOT NULL
+--    DROP TABLE dbo.seguimiento_lanzamientos;
+--
+--SELECT 
+--    cancion_id,
+--    titulo,
+--    fecha_lanzamiento,
+--    CAST(N'Sin revisar' AS nvarchar(30)) AS estado,
+--    CAST(NULL AS nvarchar(100)) AS revisado_por,
+--    CAST(NULL AS date) AS fecha_revision
+--INTO dbo.seguimiento_lanzamientos
+--FROM dbo.canciones
+--WHERE fecha_lanzamiento >= '2026-08-01';
+--
+--UPDATE dbo.seguimiento_lanzamientos
+--SET 
+--    estado = N'Revisado: apta para portada',
+--    revisado_por = N'Carmen Lozano',
+--    fecha_revision = '2026-09-23'
+--WHERE titulo = N'Galaxia Dembow';
+--
+--SELECT * 
+--FROM dbo.seguimiento_lanzamientos
+--ORDER BY fecha_lanzamiento;
+--
+---- Ejercicio 8
+--IF OBJECT_ID('dbo.catalogo_completo', 'U') IS NOT NULL
+--    DROP TABLE dbo.catalogo_completo;
+--
+--SELECT 
+--    c.cancion_id,
+--    c.titulo,
+--    a.nombre AS artista,
+--    a.pais AS pais_artista,
+--    g.nombre AS genero,
+--    gp.nombre AS genero_padre
+--INTO dbo.catalogo_completo
+--FROM dbo.canciones AS c
+--JOIN dbo.artistas AS a ON a.artista_id = c.artista_id
+--JOIN dbo.generos AS g ON g.genero_id = c.genero_id
+--LEFT JOIN dbo.generos AS gp ON gp.genero_id = g.genero_padre_id;
+--
+--SELECT 
+--    genero_padre,
+--    COUNT(*) AS canciones
+--FROM dbo.catalogo_completo
+--GROUP BY genero_padre
+--ORDER BY canciones DESC, genero_padre ASC;
+--
+---- Ejercicio 9
+--IF OBJECT_ID('dbo.actividad_usuarios', 'U') IS NOT NULL
+--    DROP TABLE dbo.actividad_usuarios;
+--
+--WITH MuestraActividad AS (
+--    SELECT 
+--        u.usuario_id,
+--        u.nombre_usuario,
+--        u.plan_suscripcion,
+--        COUNT(CASE WHEN r.tipo_contenido = N'Canción' AND r.segundos_escuchados >= 30 THEN 1 END) AS validas,
+--        COUNT(CASE WHEN r.tipo_contenido = N'Canción' AND r.segundos_escuchados < 30 THEN 1 END) AS saltos,
+--        COUNT(CASE WHEN r.tipo_contenido = N'Anuncio' THEN 1 END) AS anuncios
+--    FROM dbo.usuarios AS u
+--    LEFT JOIN dbo.reproducciones AS r ON u.usuario_id = r.usuario_id
+--    GROUP BY u.usuario_id, u.nombre_usuario, u.plan_suscripcion
+--)
+--SELECT *
+--INTO dbo.actividad_usuarios
+--FROM MuestraActividad;
+--
+--SELECT * 
+--FROM dbo.actividad_usuarios
+--ORDER BY usuario_id;
+--
+---- Ejercicio 10
+--IF OBJECT_ID('dbo.organigrama_plano', 'U') IS NOT NULL
+--    DROP TABLE dbo.organigrama_plano;
+--
+--WITH OrganigramaCTE AS (
+--    SELECT 
+--        empleado_id,
+--        nombre,
+--        puesto,
+--        0 AS nivel,
+--        CAST(nombre AS nvarchar(MAX)) AS ruta
+--    FROM dbo.empleados
+--    WHERE jefe_id IS NULL
+--    UNION ALL
+--    SELECT 
+--        e.empleado_id,
+--        e.nombre,
+--        e.puesto,
+--        o.nivel + 1,
+--        CAST(o.ruta + N' > ' + e.nombre AS nvarchar(MAX))
+--    FROM dbo.empleados AS e
+--    JOIN OrganigramaCTE AS o ON e.jefe_id = o.empleado_id
+--)
+--SELECT *
+--INTO dbo.organigrama_plano
+--FROM OrganigramaCTE;
+--
+--SELECT 
+--    nivel,
+--    COUNT(*) AS empleados
+--FROM dbo.organigrama_plano
+--GROUP BY nivel
+--ORDER BY nivel;
+--
+--SELECT 
+--    nombre,
+--    puesto,
+--    nivel
+--FROM dbo.organigrama_plano
+--WHERE ruta LIKE N'%Raúl Benet%'
+--ORDER BY nivel, nombre;
+--
+---- Ejercicio 11
+--IF OBJECT_ID('dbo.personas_por_pais', 'U') IS NOT NULL
+--    DROP TABLE dbo.personas_por_pais;
+--
+--SELECT 
+--    pais,
+--    CAST(N'Usuario' AS nvarchar(10)) AS tipo,
+--    nombre_usuario AS nombre
+--INTO dbo.personas_por_pais
+--FROM dbo.usuarios
+--
+--UNION ALL
+--
+--SELECT 
+--    pais,
+--    CAST(N'Artista' AS nvarchar(10)) AS tipo,
+--    nombre AS nombre
+--FROM dbo.artistas;
+--
+--SELECT 
+--    pais,
+--    COUNT(CASE WHEN tipo = N'Usuario' THEN 1 END) AS usuarios,
+--    COUNT(CASE WHEN tipo = N'Artista' THEN 1 END) AS artistas
+--FROM dbo.personas_por_pais
+--GROUP BY pais
+--ORDER BY usuarios DESC, pais ASC;
+--
+---- Ejercicio 12
+--IF OBJECT_ID('dbo.foto_usuarios_plan', 'U') IS NOT NULL
+--    DROP TABLE dbo.foto_usuarios_plan;
+--
+--SELECT 
+--    plan_suscripcion,
+--    COUNT(*) AS usuarios
+--INTO dbo.foto_usuarios_plan
+--FROM dbo.usuarios
+--GROUP BY plan_suscripcion;
+--
+--SELECT * FROM dbo.foto_usuarios_plan;
+--
+--BEGIN TRANSACTION;
+--
+--    UPDATE dbo.usuarios
+--    SET plan_suscripcion = N'Premium'
+--    WHERE nombre_usuario = N'nachox';
+--
+--    WITH RecuentoActual AS (
+--        SELECT 
+--            plan_suscripcion,
+--            COUNT(*) AS usuarios_ahora
+--        FROM dbo.usuarios
+--        GROUP BY plan_suscripcion
+--    )
+--    SELECT 
+--        f.plan_suscripcion,
+--        f.usuarios AS usuarios_foto,
+--        a.usuarios_ahora
+--    FROM dbo.foto_usuarios_plan AS f
+--    JOIN RecuentoActual AS a ON f.plan_suscripcion = a.plan_suscripcion
+--    WHERE f.usuarios <> a.usuarios_ahora;
+--
+--ROLLBACK TRANSACTION;
+--
+---- Ejercicio 13
+--IF OBJECT_ID('dbo.ranking_artistas_nueva', 'U') IS NOT NULL
+--    DROP TABLE dbo.ranking_artistas_nueva;
+--
+--SELECT 
+--    a.artista_id,
+--    a.nombre AS artista,
+--    COUNT(r.reproduccion_id) AS reproducciones_validas,
+--    COUNT(DISTINCT r.usuario_id) AS oyentes
+--INTO dbo.ranking_artistas_nueva
+--FROM dbo.artistas AS a
+--LEFT JOIN dbo.canciones AS c ON c.artista_id = a.artista_id
+--LEFT JOIN dbo.reproducciones AS r 
+--    ON r.cancion_id = c.cancion_id 
+--   AND r.tipo_contenido = N'Canción' 
+--   AND r.segundos_escuchados >= 30
+--GROUP BY a.artista_id, a.nombre;
+--
+--SELECT 
+--    (SELECT COUNT(*) FROM dbo.ranking_artistas_nueva) AS filas,
+--    (SELECT COUNT(*) - COUNT(DISTINCT artista_id) FROM dbo.ranking_artistas_nueva) AS ids_repetidos;
+--
+--BEGIN TRANSACTION;
+--    IF OBJECT_ID('dbo.ranking_artistas', 'U') IS NOT NULL
+--        DROP TABLE dbo.ranking_artistas;
+--
+--    EXEC sp_rename 'dbo.ranking_artistas_nueva', 'ranking_artistas';
+--
+--    ALTER TABLE dbo.ranking_artistas
+--    ADD CONSTRAINT PK_ranking_artistas PRIMARY KEY (artista_id);
+--
+--COMMIT TRANSACTION;
+--
+--SELECT 
+--    artista,
+--    reproducciones_validas,
+--    oyentes
+--FROM dbo.ranking_artistas
+--ORDER BY reproducciones_validas DESC, artista ASC;

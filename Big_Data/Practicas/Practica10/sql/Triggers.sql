@@ -1,0 +1,411 @@
+---- Ejercicio 1
+--DROP TABLE IF EXISTS dbo.altas_artistas;
+--CREATE TABLE dbo.altas_artistas (
+--    artista_id  int            NOT NULL,
+--    nombre      nvarchar(100)  NOT NULL,
+--    fecha_alta  datetime2(0)   NOT NULL DEFAULT SYSDATETIME()
+--);
+--GO
+--CREATE OR ALTER TRIGGER dbo.trg_artistas_alta
+--ON dbo.artistas
+--AFTER INSERT
+--AS
+--BEGIN
+--    SET NOCOUNT ON;
+--    INSERT INTO dbo.altas_artistas (artista_id, nombre)
+--    SELECT artista_id, nombre
+--    FROM inserted;
+--END;
+--GO
+--INSERT INTO dbo.artistas (artista_id, nombre, pais, genero_id) VALUES
+--(10, N'Aurora Boreal',  'ES', 11),
+--(11, N'Trío Magnético', 'MX', 9);
+--SELECT artista_id, nombre FROM dbo.altas_artistas;
+--DELETE FROM dbo.artistas WHERE artista_id IN (10, 11);
+--DROP TRIGGER IF EXISTS dbo.trg_artistas_alta;
+--
+---- Ejercicio 2
+--CREATE OR ALTER TRIGGER dbo.trg_canciones_aviso
+--ON dbo.canciones
+--AFTER UPDATE, DELETE
+--AS
+--BEGIN
+--    PRINT N'>> trg_canciones_aviso';
+--END;
+--GO
+--UPDATE dbo.canciones SET duracion_seg = duracion_seg WHERE artista_id = 2;
+--UPDATE dbo.canciones SET titulo = N'Sin título' WHERE cancion_id = 500;
+--INSERT INTO dbo.canciones (cancion_id, titulo, artista_id, genero_id, duracion_seg, fecha_lanzamiento) VALUES (116, N'Prueba', 1, 2, 100, '2026-09-25');
+--DELETE FROM dbo.canciones WHERE cancion_id = 103;
+--DELETE FROM dbo.canciones WHERE cancion_id = 116;
+--UPDATE dbo.artistas SET pais = pais WHERE artista_id = 2;
+--DROP TRIGGER IF EXISTS dbo.trg_canciones_aviso;
+---- Ejercicio 3
+--DROP TABLE IF EXISTS dbo.conteo_trigger;
+--CREATE TABLE dbo.conteo_trigger (
+--    filas_inserted  int NOT NULL,
+--    filas_deleted   int NOT NULL
+--);
+--GO
+--CREATE OR ALTER TRIGGER dbo.trg_usuarios_conteo
+--ON dbo.usuarios
+--AFTER INSERT, UPDATE, DELETE
+--AS
+--BEGIN
+--    SET NOCOUNT ON;
+--    INSERT INTO dbo.conteo_trigger (filas_inserted, filas_deleted)
+--    VALUES ((SELECT COUNT(*) FROM inserted), (SELECT COUNT(*) FROM deleted));
+--END;
+--GO
+--BEGIN TRAN;
+--    UPDATE dbo.usuarios SET pais = 'ES' WHERE pais = 'ES';
+--    SELECT * FROM dbo.conteo_trigger;
+--ROLLBACK;
+--TRUNCATE TABLE dbo.conteo_trigger;
+--BEGIN TRAN;
+--    DELETE FROM dbo.usuarios WHERE usuario_id > 10;
+--    SELECT * FROM dbo.conteo_trigger;
+--ROLLBACK;
+--TRUNCATE TABLE dbo.conteo_trigger;
+--BEGIN TRAN;
+--    INSERT INTO dbo.usuarios (usuario_id, nombre_usuario, email, pais, plan_suscripcion, fecha_alta) VALUES
+--    (11, N'teo.bass',  N'teo.bass@mail.com',  'ES', N'Free',    '2026-09-24'),
+--    (12, N'ines_wave', N'ines.wave@mail.com', 'CO', N'Premium', '2026-09-24');
+--    SELECT * FROM dbo.conteo_trigger;
+--ROLLBACK;
+--TRUNCATE TABLE dbo.conteo_trigger;
+--BEGIN TRAN;
+--    UPDATE dbo.usuarios SET plan_suscripcion = N'Premium' WHERE plan_suscripcion = N'Free' AND pais = 'MX';
+--    SELECT * FROM dbo.conteo_trigger;
+--ROLLBACK;
+--TRUNCATE TABLE dbo.conteo_trigger;
+--BEGIN TRAN;
+--    UPDATE dbo.usuarios SET email = email;
+--    SELECT * FROM dbo.conteo_trigger;
+--ROLLBACK;
+--DROP TRIGGER IF EXISTS dbo.trg_usuarios_conteo;
+--DROP TABLE IF EXISTS dbo.conteo_trigger;
+---- Ejercicio 4
+--DROP TABLE IF EXISTS dbo.historial_puestos;
+--CREATE TABLE dbo.historial_puestos (
+--    cambio_id        int IDENTITY(1,1) NOT NULL PRIMARY KEY,
+--    empleado_id      int            NOT NULL,
+--    puesto_anterior  nvarchar(50)   NOT NULL,
+--    puesto_nuevo     nvarchar(50)   NOT NULL,
+--    fecha_cambio     datetime2(0)   NOT NULL DEFAULT SYSDATETIME()
+--);
+--GO
+--CREATE OR ALTER TRIGGER dbo.trg_empleados_historial_puestos
+--ON dbo.empleados
+--AFTER UPDATE
+--AS
+--BEGIN
+--    SET NOCOUNT ON;
+--    INSERT INTO dbo.historial_puestos (empleado_id, puesto_anterior, puesto_nuevo)
+--    SELECT 
+--        i.empleado_id,
+--        d.puesto AS puesto_anterior,
+--        i.puesto AS puesto_nuevo
+--    FROM inserted AS i
+--    JOIN deleted AS d ON d.empleado_id = i.empleado_id
+--    WHERE i.puesto <> d.puesto;
+--END;
+--GO
+--UPDATE dbo.empleados SET puesto = N'Senior Data Engineer' WHERE puesto = N'Data Engineer';
+--UPDATE dbo.empleados SET jefe_id = 2 WHERE nombre = N'Carmen Lozano';
+--UPDATE dbo.empleados SET puesto = puesto;
+--SELECT empleado_id, puesto_anterior, puesto_nuevo 
+--FROM dbo.historial_puestos 
+--ORDER BY empleado_id;
+--DROP TRIGGER IF EXISTS dbo.trg_empleados_historial_puestos;
+--UPDATE dbo.empleados SET puesto = N'Data Engineer' WHERE empleado_id IN (5, 6);
+--UPDATE dbo.empleados SET jefe_id = 4 WHERE empleado_id = 7;
+---- Ejercicio 5
+--DROP TABLE IF EXISTS dbo.contador_canciones;
+--SELECT c.cancion_id,
+--       (SELECT COUNT(*) FROM dbo.reproducciones AS r WHERE r.cancion_id = c.cancion_id) AS total
+--INTO dbo.contador_canciones
+--FROM dbo.canciones AS c;
+--GO
+--CREATE OR ALTER TRIGGER dbo.trg_reproducciones_contador
+--ON dbo.reproducciones
+--AFTER INSERT
+--AS
+--BEGIN
+--    SET NOCOUNT ON;
+--    UPDATE dbo.contador_canciones
+--    SET total = total + 1
+--    WHERE cancion_id = (SELECT cancion_id FROM inserted);
+--END;
+--GO
+--INSERT INTO dbo.reproducciones
+--    (reproduccion_id, usuario_id, cancion_id, fecha_hora, segundos_escuchados, dispositivo, tipo_contenido)
+--VALUES (44, 1, 103, '2026-09-23 08:00', 176, N'Móvil', N'Canción');
+--CREATE OR ALTER TRIGGER dbo.trg_reproducciones_contador
+--ON dbo.reproducciones
+--AFTER INSERT
+--AS
+--BEGIN
+--    SET NOCOUNT ON;
+--    WITH ConteoInserted AS (
+--        SELECT cancion_id, COUNT(*) AS incremento
+--        FROM inserted
+--        WHERE cancion_id IS NOT NULL
+--        GROUP BY cancion_id
+--    )
+--    UPDATE c
+--    SET c.total = c.total + ci.incremento
+--    FROM dbo.contador_canciones AS c
+--    JOIN ConteoInserted AS ci ON ci.cancion_id = c.cancion_id;
+--END;
+--GO
+--INSERT INTO dbo.reproducciones
+--    (reproduccion_id, usuario_id, cancion_id, fecha_hora, segundos_escuchados, dispositivo, tipo_contenido) VALUES
+--(45, 4, 103,  '2026-09-23 09:00', 176, N'Móvil',      N'Canción'),
+--(46, 6, 103,  '2026-09-23 09:30', 176, N'Smart TV',   N'Canción'),
+--(47, 3, 108,  '2026-09-23 10:00', 167, N'Escritorio', N'Canción'),
+--(48, 5, NULL, '2026-09-23 10:05', 30,  N'Móvil',      N'Anuncio');
+--DELETE FROM dbo.reproducciones WHERE reproduccion_id > 43;
+--DROP TRIGGER IF EXISTS dbo.trg_reproducciones_contador;
+--DROP TABLE IF EXISTS dbo.contador_canciones;
+---- Ejercicio 6
+--DROP TABLE IF EXISTS dbo.aud_artistas;
+--CREATE TABLE dbo.aud_artistas (
+--    auditoria_id  int IDENTITY(1,1) NOT NULL PRIMARY KEY,
+--    operacion     char(1)        NOT NULL CHECK (operacion IN ('I', 'U', 'D')),
+--    artista_id    int            NOT NULL,
+--    nombre        nvarchar(100)  NOT NULL,
+--    fecha         datetime2(0)   NOT NULL DEFAULT SYSDATETIME(),
+--    usuario_bd    nvarchar(128)  NOT NULL DEFAULT USER_NAME()
+--);
+--GO
+--CREATE OR ALTER TRIGGER dbo.trg_artistas_auditoria
+--ON dbo.artistas
+--AFTER INSERT, UPDATE, DELETE
+--AS
+--BEGIN
+--    SET NOCOUNT ON;
+--    IF EXISTS (SELECT 1 FROM inserted) AND NOT EXISTS (SELECT 1 FROM deleted)
+--    BEGIN
+--        INSERT INTO dbo.aud_artistas (operacion, artista_id, nombre)
+--        SELECT 'I', artista_id, nombre FROM inserted;
+--    END
+--    IF EXISTS (SELECT 1 FROM inserted) AND EXISTS (SELECT 1 FROM deleted)
+--    BEGIN
+--        INSERT INTO dbo.aud_artistas (operacion, artista_id, nombre)
+--        SELECT 'U', artista_id, nombre FROM inserted;
+--    END
+--    IF NOT EXISTS (SELECT 1 FROM inserted) AND EXISTS (SELECT 1 FROM deleted)
+--    BEGIN
+--        INSERT INTO dbo.aud_artistas (operacion, artista_id, nombre)
+--        SELECT 'D', artista_id, nombre FROM deleted;
+--    END
+--END;
+--GO
+--INSERT INTO dbo.artistas (artista_id, nombre, pais, genero_id) VALUES
+--(10, N'Aurora Boreal',  'ES', 11),
+--(11, N'Trío Magnético', 'MX', 9);
+--UPDATE dbo.artistas SET nombre = N'Aurora Boreal & Cía' WHERE artista_id = 10;
+--UPDATE dbo.artistas SET pais = 'PT' WHERE artista_id = 999;
+--DELETE FROM dbo.artistas WHERE artista_id IN (10, 11);
+--SELECT operacion, artista_id, nombre 
+--FROM dbo.aud_artistas 
+--ORDER BY operacion, artista_id;
+--DROP TRIGGER IF EXISTS dbo.trg_artistas_auditoria;
+--
+---- Ejercicio 7
+--CREATE OR ALTER TRIGGER dbo.trg_reproducciones_fecha_alta
+--ON dbo.reproducciones
+--AFTER INSERT
+--AS
+--BEGIN
+--    SET NOCOUNT ON;
+--    IF EXISTS (
+--        SELECT 1
+--        FROM inserted AS i
+--        JOIN dbo.usuarios AS u ON u.usuario_id = i.usuario_id
+--        WHERE i.fecha_hora < CAST(u.fecha_alta AS datetime2(0))
+--    )
+--    BEGIN
+--        THROW 50130, N'Hay reproducciones anteriores a la fecha de alta de su usuario.', 1;
+--    END
+--END;
+--GO
+--INSERT INTO dbo.reproducciones
+--    (reproduccion_id, usuario_id, cancion_id, fecha_hora, segundos_escuchados, dispositivo, tipo_contenido)
+--VALUES (44, 9, 103, '2026-09-20 10:00', 176, N'Web', N'Canción');
+--INSERT INTO dbo.reproducciones
+--    (reproduccion_id, usuario_id, cancion_id, fecha_hora, segundos_escuchados, dispositivo, tipo_contenido) VALUES
+--(44, 6,  101, '2026-09-23 09:00', 185, N'Smart TV', N'Canción'),
+--(45, 10, 113, '2026-09-20 23:50', 158, N'Móvil',    N'Canción'),
+--(46, 2,  107, '2026-09-23 10:00', 198, N'Web',      N'Canción');
+--INSERT INTO dbo.reproducciones
+--    (reproduccion_id, usuario_id, cancion_id, fecha_hora, segundos_escuchados, dispositivo, tipo_contenido) VALUES
+--(44, 6,  101, '2026-09-23 09:00', 185, N'Smart TV', N'Canción'),
+--(46, 2,  107, '2026-09-23 10:00', 198, N'Web',      N'Canción');
+---- Ejercicio 9
+--BEGIN TRAN;
+--    INSERT INTO dbo.artistas (artista_id, nombre, pais, genero_id)
+--    VALUES (10, N'Aurora Boreal', 'ES', 11);
+--    INSERT INTO dbo.reproducciones
+--        (reproduccion_id, usuario_id, cancion_id, fecha_hora, segundos_escuchados, dispositivo, tipo_contenido)
+--    VALUES (47, 9, 103, '2026-09-20 10:00', 176, N'Web', N'Canción');
+--    INSERT INTO dbo.artistas (artista_id, nombre, pais, genero_id)
+--    VALUES (11, N'Trío Magnético', 'MX', 9);
+--COMMIT;
+--GO
+--SELECT @@TRANCOUNT AS transacciones_abiertas,
+--       (SELECT COUNT(*) FROM dbo.artistas) AS artistas;
+--INSERT INTO dbo.artistas (artista_id, nombre, pais, genero_id)
+--VALUES (10, N'Aurora Boreal', 'ES', 11);
+--INSERT INTO dbo.reproducciones
+--    (reproduccion_id, usuario_id, cancion_id, fecha_hora, segundos_escuchados, dispositivo, tipo_contenido)
+--VALUES (47, 9, 103, '2026-09-20 10:00', 176, N'Web', N'Canción');
+--INSERT INTO dbo.artistas (artista_id, nombre, pais, genero_id)
+--VALUES (11, N'Trío Magnético', 'MX', 9);
+--GO
+--SELECT COUNT(*) AS artistas FROM dbo.artistas;
+--DELETE FROM dbo.artistas WHERE artista_id > 9;
+--BEGIN TRY
+--    INSERT INTO dbo.reproducciones
+--        (reproduccion_id, usuario_id, cancion_id, fecha_hora, segundos_escuchados, dispositivo, tipo_contenido)
+--    VALUES (47, 9, 103, '2026-09-20 10:00', 176, N'Web', N'Canción');
+--END TRY
+--BEGIN CATCH
+--    SELECT 
+--        ERROR_NUMBER() AS numero_error,
+--        ERROR_PROCEDURE() AS objeto,
+--        ERROR_MESSAGE() AS mensaje;
+--END CATCH;
+---- Ejercicio 10
+--DROP TABLE IF EXISTS dbo.altas_web;
+--DROP TABLE IF EXISTS dbo.altas_web_rechazadas;
+--CREATE TABLE dbo.altas_web (
+--    email             nvarchar(150)  NOT NULL PRIMARY KEY,
+--    pais              char(2)        NOT NULL,
+--    plan_suscripcion  nvarchar(20)   NOT NULL
+--        CHECK (plan_suscripcion IN (N'Free', N'Premium', N'Familiar')),
+--    fecha_registro    datetime2(0)   NOT NULL DEFAULT SYSDATETIME()
+--);
+--CREATE TABLE dbo.altas_web_rechazadas (
+--    email             nvarchar(150)  NULL,
+--    pais              char(2)        NULL,
+--    plan_suscripcion  nvarchar(20)   NULL,
+--    motivo            nvarchar(60)   NOT NULL,
+--    fecha             datetime2(0)   NOT NULL DEFAULT SYSDATETIME()
+--);
+--GO
+--INSERT INTO dbo.altas_web (email, pais, plan_suscripcion) VALUES
+--(N'teo.bass@mail.com',  'ES', N'Free'),
+--(N'ines.wave@mail.com', 'CO', N'Family'),
+--(N'rober.mx@mail.com',  'MX', N'Premiun');
+--SELECT COUNT(*) AS filas_altas_web FROM dbo.altas_web;
+--GO
+--CREATE OR ALTER TRIGGER dbo.trg_altas_web_entrada
+--ON dbo.altas_web
+--INSTEAD OF INSERT
+--AS
+--BEGIN
+--    SET NOCOUNT ON;
+--    WITH Normalizado AS (
+--        SELECT 
+--            email,
+--            pais,
+--            CASE 
+--                WHEN plan_suscripcion = N'Family' THEN N'Familiar'
+--                WHEN plan_suscripcion = N'Gratis' THEN N'Free'
+--                ELSE plan_suscripcion
+--            END AS plan_suscripcion,
+--            fecha_registro
+--        FROM inserted
+--    ),
+--    Validado AS (
+--        SELECT 
+--            n.*,
+--            CASE 
+--                WHEN n.plan_suscripcion NOT IN (N'Free', N'Premium', N'Familiar') THEN N'Plan no reconocido'
+--                WHEN w.email IS NOT NULL THEN N'Email ya registrado'
+--                ELSE NULL
+--            END AS motivo_rechazo
+--        FROM Normalizado AS n
+--        LEFT JOIN dbo.altas_web AS w ON w.email = n.email
+--    )
+--    INSERT INTO dbo.altas_web_rechazadas (email, pais, plan_suscripcion, motivo)
+--    SELECT email, pais, plan_suscripcion, motivo_rechazo
+--    FROM Validado
+--    WHERE motivo_rechazo IS NOT NULL;
+--
+--    INSERT INTO dbo.altas_web (email, pais, plan_suscripcion)
+--    SELECT email, pais, plan_suscripcion
+--    FROM Validado
+--    WHERE motivo_rechazo IS NULL;
+--END;
+--GO
+--INSERT INTO dbo.altas_web (email, pais, plan_suscripcion) VALUES
+--(N'teo.bass@mail.com',  'ES', N'Free'),
+--(N'ines.wave@mail.com', 'CO', N'Family'),
+--(N'rober.mx@mail.com',  'MX', N'Premiun');
+--INSERT INTO dbo.altas_web (email, pais, plan_suscripcion) VALUES
+--(N'teo.bass@mail.com', 'ES', N'Premium'),
+--(N'lola.pop@mail.com', 'ES', N'Gratis');
+--SELECT email, pais, plan_suscripcion FROM dbo.altas_web ORDER BY email;
+--SELECT email, pais, plan_suscripcion, motivo FROM dbo.altas_web_rechazadas ORDER BY email;
+-- Ejercicio 11
+DROP TABLE IF EXISTS dbo.log_vistas;
+CREATE TABLE dbo.log_vistas (
+    cambio_id   int IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    fecha       datetime2(0)   NOT NULL DEFAULT SYSDATETIME(),
+    usuario_bd  nvarchar(128)  NOT NULL DEFAULT USER_NAME(),
+    evento      nvarchar(100)  NOT NULL,
+    vista       nvarchar(128)  NULL
+);
+GO
+CREATE OR ALTER TRIGGER trg_ddl_vistas
+ON DATABASE
+FOR CREATE_VIEW, ALTER_VIEW, DROP_VIEW
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DECLARE @eventData xml = EVENTDATA();
+    INSERT INTO dbo.log_vistas (evento, vista)
+    VALUES (
+        @eventData.value('(/EVENT_INSTANCE/EventType)[1]', 'nvarchar(100)'),
+        @eventData.value('(/EVENT_INSTANCE/ObjectName)[1]', 'nvarchar(128)')
+    );
+END;
+GO
+CREATE VIEW dbo.v_prueba_ddl
+AS
+SELECT usuario_id, nombre_usuario FROM dbo.usuarios;
+GO
+CREATE OR ALTER VIEW dbo.v_prueba_ddl
+AS
+SELECT usuario_id, nombre_usuario, pais FROM dbo.usuarios;
+GO
+DROP VIEW dbo.v_prueba_ddl;
+GO
+SELECT cambio_id, usuario_bd, evento, vista FROM dbo.log_vistas;
+DROP TRIGGER trg_ddl_vistas ON DATABASE;
+---- Ejercicio 12
+--SELECT name, OBJECT_NAME(parent_id) AS sobre, is_disabled 
+--FROM sys.triggers 
+--WHERE parent_id = OBJECT_ID('dbo.reproducciones');
+--DISABLE TRIGGER dbo.trg_reproducciones_fecha_alta ON dbo.reproducciones;
+--SELECT name, OBJECT_NAME(parent_id) AS sobre, is_disabled 
+--FROM sys.triggers 
+--WHERE name = N'trg_reproducciones_fecha_alta';
+--INSERT INTO dbo.reproducciones
+--    (reproduccion_id, usuario_id, cancion_id, fecha_hora, segundos_escuchados, dispositivo, tipo_contenido) VALUES
+--(51, 6,  102, '2026-08-15 21:00', 201, N'Smart TV', N'Canción'),
+--(52, 10, 103, '2026-09-10 18:00', 176, N'Móvil',    N'Canción');
+--ENABLE TRIGGER dbo.trg_reproducciones_fecha_alta ON dbo.reproducciones;
+--SELECT 
+--    r.reproduccion_id,
+--    u.nombre_usuario,
+--    r.fecha_hora,
+--    u.fecha_alta
+--FROM dbo.reproducciones AS r
+--JOIN dbo.usuarios AS u ON u.usuario_id = r.usuario_id
+--WHERE r.fecha_hora < CAST(u.fecha_alta AS datetime2(0));
+--DELETE FROM dbo.reproducciones WHERE reproduccion_id > 43;
+--DROP TRIGGER IF EXISTS dbo.trg_reproducciones_fecha_alta;
