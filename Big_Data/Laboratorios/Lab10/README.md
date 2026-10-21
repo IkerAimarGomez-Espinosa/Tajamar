@@ -5,91 +5,91 @@
 ## Create a Foundry project and deploy Azure OpenAI models
 
 ### Crear Proyecto
-![Crear Proyecto](sql/img/CrearFoundry.png)
+![Crear Proyecto](img/CrearFoundry.png)
 
 ### GPT5-mini
-![GPT5-mini](sql/img/gpt5-mini.png)
+![GPT5-mini](img/gpt5-mini.png)
 
 ### Text-Embedding-3-Small
-![Text-Embedding-3-Small](sql/img/textembedding-3-small.png)
+![Text-Embedding-3-Small](img/textembedding-3-small.png)
 
 ### Key & Endpoint
-![Key & Endpoint](sql/img/Key%2BEndpoint.png)
+![Key & Endpoint](img/Key%2BEndpoint.png)
 
 ---
 
 ## Configure managed identity Access
 
 ### System assigned managed identity
-![System assigned managed identity](sql/img/SystemAsssingedManagedIdentitiesOn.png)
+![System assigned managed identity](img/SystemAsssingedManagedIdentitiesOn.png)
 
 ### Add Role Assignment
-![Add Role Assignment](sql/img/AddRoleAssignment.png)
+![Add Role Assignment](img/AddRoleAssignment.png)
 
 ### Select managed Identity
-![Select managed Identity](sql/img/SelectManagedIdentity.png)
+![Select managed Identity](img/SelectManagedIdentity.png)
 
 ---
 
 ## Create the ProductReview table & Insert Product Review
 
-![Insert Product Review](sql/img/Insert-product-reviews.png)
+![Insert Product Review](img/Insert-product-reviews.png)
 
 ---
 
 ## Create a database scoped credential and an external model for embeddings
 
-![Create database scoped credential](sql/img/CreateDatabaseScopedCredential.png)
+![Create database scoped credential](img/CreateDatabaseScopedCredential.png)
 
 ---
 
 ## Add a vector column and generate embeddings
 
 ### Add Vector Column
-![Add Vector Column](sql/img/AddVectorColumn.png)
+![Add Vector Column](img/AddVectorColumn.png)
 
 ### Generate Embeddings
-![Generate Embeddings](sql/img/GenerateEmbeddings.png)
+![Generate Embeddings](img/GenerateEmbeddings.png)
 
 ### Check Review
-![Check Review](sql/img/CheckReview.png)
+![Check Review](img/CheckReview.png)
 
 ---
 
 ## Enable ANN & DiskANN
 
-![DiskANN](sql/img/DiskANN.png)
+![DiskANN](img/DiskANN.png)
 
 ---
 
 ## Create a full-text index
 
-![Create Full-Text Index](sql/img/CreateFullTextIndex.png)
+![Create Full-Text Index](img/CreateFullTextIndex.png)
 
 ---
 
 ## Search with full-text predicates
 
-![Search Full-Text Index](sql/img/SearchFullTextIndex.png)
+![Search Full-Text Index](img/SearchFullTextIndex.png)
 
 ---
 
 ## Search with vector similarity
 
 ### Vector Distance
-![Vector Distance](sql/img/VectorDistance.png)
+![Vector Distance](img/VectorDistance.png)
 
 ### Inspect Vector Metadata
-![Inspect Vector Metadata](sql/img/inspect-vector-metada.png)
+![Inspect Vector Metadata](img/inspect-vector-metada.png)
 
 ---
 
 ## Combine full-text and vector search with hybrid search
 
-![Combine Search](sql/img/Combine.png)
+![Combine Search](img/Combine.png)
 
 ---
 
 ## Compare the three search approaches
 
-![Compare Approaches](sql/img/Compare.png)
+![Compare Approaches](img/Compare.png)
