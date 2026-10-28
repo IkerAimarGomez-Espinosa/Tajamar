@@ -1,0 +1,5 @@
+# Dependencias comunes de las clases de Python
+# Clase 18: solo biblioteca estándar de Python, sin librerías externas
+pip install nombre_libreria                                  # instalar dentro del entorno activo
+pip freeze | Out-File -Encoding utf8 requirements.txt        # actualizar la lista de dependencias
+pip install -r requirements.txt                              # reproducir el entorno en otro equipo
