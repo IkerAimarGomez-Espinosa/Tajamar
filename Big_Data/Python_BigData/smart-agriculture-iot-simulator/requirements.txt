@@ -1,0 +1,3 @@
+# No external dependencies required for the base simulation
+# Tests might require:
+pytest==7.4.3
