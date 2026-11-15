@@ -1,0 +1,53 @@
+﻿from functools import reduce
+
+ejecuciones = [
+    {"pipeline": "ventas", "duracion_min": 18, "registros": 12000, "estado": "ok"},
+    {"pipeline": "clientes", "duracion_min": 32, "registros": 8000, "estado": "ok"},
+    {"pipeline": "inventario", "duracion_min": 12, "registros": 0, "estado": "error"},
+    {"pipeline": "facturas", "duracion_min": 45, "registros": 15000, "estado": "ok"},
+    {"pipeline": "devoluciones", "duracion_min": 26, "registros": 4000, "estado": "ok"},
+    {"pipeline": "proveedores", "duracion_min": 15, "registros": 0, "estado": "error"},
+]
+
+# 44. Filtrado de ejecuciones exitosas
+ejecuciones_ok = list(filter(lambda e: e["estado"] == "ok", ejecuciones))
+
+# 45. Detección de ejecuciones lentas (> 25 minutos)
+ejecuciones_lentas = list(filter(lambda e: e["duracion_min"] > 25, ejecuciones_ok))
+
+# 46. Transformación de datos
+ejecuciones_transformadas = list(
+    map(
+        lambda e: {
+            "pipeline": e["pipeline"],
+            "duracion_min": e["duracion_min"],
+            "duracion_seg": e["duracion_min"] * 60,
+            "registros": e["registros"],
+        },
+        ejecuciones_ok,
+    )
+)
+
+# 47. Total de registros procesados en ejecuciones exitosas
+total_registros = reduce(lambda acum, e: acum + e["registros"], ejecuciones_ok, 0)
+
+# 48. Tiempo total de procesamiento en ejecuciones exitosas
+tiempo_total_min = reduce(lambda acum, e: acum + e["duracion_min"], ejecuciones_ok, 0)
+
+# 49. Ordenación de mayor a menor duración
+pipelines_ordenados = sorted(
+    ejecuciones_ok, key=lambda e: e["duracion_min"], reverse=True
+)
+
+# 50. Informe final
+print(f"Número de ejecuciones exitosas: {len(ejecuciones_ok)}")
+print("Pipelines lentos:", [e["pipeline"] for e in ejecuciones_lentas])
+print("\nLista transformada:")
+for item in ejecuciones_transformadas:
+    print(" ", item)
+print(f"\nTotal de registros procesados: {total_registros}")
+print(f"Tiempo acumulado: {tiempo_total_min} minutos")
+print(
+    "Pipelines ordenados por duración (mayor a menor):",
+    [e["pipeline"] for e in pipelines_ordenados],
+)

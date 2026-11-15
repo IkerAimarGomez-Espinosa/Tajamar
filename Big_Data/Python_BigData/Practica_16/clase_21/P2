@@ -1,0 +1,44 @@
+﻿from functools import reduce
+
+pedidos = [
+    {"pedido_id": "P001", "cliente": "Ana", "importe": 120.0, "estado": "completado"},
+    {"pedido_id": "P002", "cliente": "Luis", "importe": 80.0, "estado": "pendiente"},
+    {"pedido_id": "P003", "cliente": "Marta", "importe": 250.0, "estado": "completado"},
+    {"pedido_id": "P004", "cliente": "Pedro", "importe": 60.0, "estado": "cancelado"},
+    {"pedido_id": "P005", "cliente": "Lucía", "importe": 150.0, "estado": "completado"},
+]
+
+# 39. Filtrado con filter()
+pedidos_completados = list(filter(lambda p: p["estado"] == "completado", pedidos))
+
+# 40. Transformación con map() (+21% IVA, redondeado a 2 decimales, sin mutar originales)
+pedidos_transformados = list(
+    map(
+        lambda p: {
+            "pedido_id": p["pedido_id"],
+            "cliente": p["cliente"],
+            "importe_final": round(p["importe"] * 1.21, 2),
+        },
+        pedidos_completados,
+    )
+)
+
+# 41. Acumulación con reduce()
+facturacion_total = reduce(
+    lambda acum, p: round(acum + p["importe_final"], 2),
+    pedidos_transformados,
+    0,
+)
+
+# 42. Función lambda independiente para clasificación
+clasificar_importe = lambda importe: "Alto" if importe >= 200 else "Normal"
+
+clasificaciones = list(
+    map(lambda p: clasificar_importe(p["importe_final"]), pedidos_transformados)
+)
+
+# 43. Presentación
+print("Pedidos completados:", pedidos_completados)
+print("\nPedidos transformados (con IVA):", pedidos_transformados)
+print("\nClasificaciones:", clasificaciones)
+print(f"\nFacturación total: {facturacion_total:.2f} €")

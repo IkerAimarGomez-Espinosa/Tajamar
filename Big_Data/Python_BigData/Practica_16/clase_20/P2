@@ -1,0 +1,95 @@
+﻿class DispositivoIoT:
+    def __init__(self, device_id, nombre, ubicacion, valor, unidad):
+        self.device_id = device_id
+        self.nombre = nombre
+        self.ubicacion = ubicacion
+        self.valor = valor
+        self.unidad = unidad
+
+    def mostrar_informacion(self):
+        print(f"ID: {self.device_id}")
+        print(f"Nombre: {self.nombre}")
+        print(f"Ubicación: {self.ubicacion}")
+        print(f"Valor: {self.valor} {self.unidad}")
+
+
+class SensorHumedad(DispositivoIoT):
+    def __init__(self, device_id, nombre, ubicacion, valor, unidad, profundidad, calibracion):
+        super().__init__(device_id, nombre, ubicacion, valor, unidad)
+        self.profundidad = profundidad
+        self.calibracion = calibracion
+
+    def mostrar_informacion(self):
+        super().mostrar_informacion()
+        print(f"Profundidad: {self.profundidad} cm")
+        print(f"Calibración: {self.calibracion}")
+
+
+class SensorTemperatura(DispositivoIoT):
+    def __init__(self, device_id, nombre, ubicacion, valor, unidad, altitud, precision):
+        super().__init__(device_id, nombre, ubicacion, valor, unidad)
+        self.altitud = altitud
+        self.precision = precision
+
+    def mostrar_informacion(self):
+        super().mostrar_informacion()
+        print(f"Altitud: {self.altitud} m")
+        print(f"Precisión: {self.precision} °C")
+
+
+class SensorViento(DispositivoIoT):
+    def __init__(self, device_id, nombre, ubicacion, valor, unidad, orientacion, velocidad_maxima):
+        super().__init__(device_id, nombre, ubicacion, valor, unidad)
+        self.orientacion = orientacion
+        self.velocidad_maxima = velocidad_maxima
+
+    def mostrar_informacion(self):
+        super().mostrar_informacion()
+        print(f"Orientación: {self.orientacion}")
+        print(f"Velocidad máxima: {self.velocidad_maxima} km/h")
+
+
+class SensorTanque(DispositivoIoT):
+    def __init__(self, device_id, nombre, ubicacion, valor, unidad, capacidad, nivel_bateria):
+        super().__init__(device_id, nombre, ubicacion, valor, unidad)
+        self.capacidad = capacidad
+        self.nivel_bateria = nivel_bateria
+
+    def mostrar_informacion(self):
+        super().mostrar_informacion()
+        print(f"Capacidad: {self.capacidad} L")
+        print(f"Nivel de batería: {self.nivel_bateria} %")
+
+
+# 8. Crear al menos dos objetos de cada subclase (8 en total)
+# 9. Almacenar en una única lista llamada dispositivos
+dispositivos = [
+    SensorHumedad("DEV001", "Sensor de suelo", "Parcela A", 45, "%", 30, "Automática"),
+    SensorHumedad("DEV005", "Sensor profundo", "Parcela D", 52, "%", 60, "Manual"),
+    SensorTemperatura("DEV002", "Sensor ambiental", "Parcela B", 26, "°C", 650, 0.5),
+    SensorTemperatura("DEV006", "Sensor invernadero", "Invernadero 1", 31, "°C", 640, 0.2),
+    SensorViento("DEV003", "Anemómetro", "Parcela C", 18, "km/h", "Norte", 80),
+    SensorViento("DEV007", "Veleta torre", "Parcela A", 24, "km/h", "Noroeste", 95),
+    SensorTanque("DEV004", "Tanque principal", "Parcela A", 75, "%", 5000, 90),
+    SensorTanque("DEV008", "Tanque auxiliar", "Parcela C", 40, "%", 2500, 82),
+]
+
+# 10 y 11. Recorrer la lista, mostrar información y usar isinstance()
+for dispositivo in dispositivos:
+    dispositivo.mostrar_informacion()
+
+    if isinstance(dispositivo, SensorHumedad):
+        print("Categoría: Sensor de humedad")
+    elif isinstance(dispositivo, SensorTemperatura):
+        print("Categoría: Sensor de temperatura")
+    elif isinstance(dispositivo, SensorViento):
+        print("Categoría: Sensor de viento")
+    elif isinstance(dispositivo, SensorTanque):
+        print("Categoría: Sensor de tanque")
+
+    print("-" * 40)
+
+# 12. Comprobar que no hay atributos innecesarios con vars()
+print("\nVerificación de atributos reales en memoria (vars):")
+print("DEV001 (Humedad):", vars(dispositivos[0]))
+print("DEV002 (Temperatura):", vars(dispositivos[2]))

@@ -1,0 +1,106 @@
+﻿class RecursoComputacional:
+    def __init__(self, id_recurso, nombre, fabricante, potencia_w, horas_uso):
+        self.id_recurso = id_recurso
+        self.nombre = nombre
+        self.fabricante = fabricante
+        self.potencia_w = potencia_w
+        self.horas_uso = horas_uso
+
+    def mostrar_informacion(self):
+        print(f"Recurso: {self.id_recurso} ({self.nombre})")
+        print(f"Fabricante: {self.fabricante}")
+
+    def calcular_consumo(self):
+        return (self.potencia_w * self.horas_uso) / 1000
+
+
+class Ordenador(RecursoComputacional):
+    def __init__(self, id_recurso, nombre, fabricante, potencia_w, horas_uso, procesador, ram_gb, sistema_operativo):
+        super().__init__(id_recurso, nombre, fabricante, potencia_w, horas_uso)
+        self.procesador = procesador
+        self.ram_gb = ram_gb
+        self.sistema_operativo = sistema_operativo
+
+    def mostrar_informacion(self):
+        print(f"Recurso: {self.id_recurso}")
+        print("Tipo: Ordenador")
+        print(f"Fabricante: {self.fabricante}")
+        print(f"Procesador: {self.procesador}")
+        print(f"RAM: {self.ram_gb} GB")
+        print(f"Sistema operativo: {self.sistema_operativo}")
+
+
+class Servidor(RecursoComputacional):
+    def __init__(self, id_recurso, nombre, fabricante, potencia_w, horas_uso, num_cpu, ram_gb, almacenamiento_tb):
+        super().__init__(id_recurso, nombre, fabricante, potencia_w, horas_uso)
+        self.num_cpu = num_cpu
+        self.ram_gb = ram_gb
+        self.almacenamiento_tb = almacenamiento_tb
+
+    def mostrar_informacion(self):
+        print(f"Recurso: {self.id_recurso}")
+        print("Tipo: Servidor")
+        print(f"Fabricante: {self.fabricante}")
+        print(f"Número de CPU: {self.num_cpu}")
+        print(f"RAM: {self.ram_gb} GB")
+        print(f"Almacenamiento: {self.almacenamiento_tb} TB")
+
+
+class DispositivoEdge(RecursoComputacional):
+    def __init__(self, id_recurso, nombre, fabricante, potencia_w, horas_uso, modelo_gpu, memoria_gpu_gb, tipo_inferencia):
+        super().__init__(id_recurso, nombre, fabricante, potencia_w, horas_uso)
+        self.modelo_gpu = modelo_gpu
+        self.memoria_gpu_gb = memoria_gpu_gb
+        self.tipo_inferencia = tipo_inferencia
+
+    def mostrar_informacion(self):
+        print(f"Recurso: {self.id_recurso}")
+        print("Tipo: Dispositivo Edge AI")
+        print(f"Fabricante: {self.fabricante}")
+        print(f"Modelo GPU: {self.modelo_gpu}")
+        print(f"Memoria GPU: {self.memoria_gpu_gb} GB")
+        print(f"Tipo de inferencia: {self.tipo_inferencia}")
+
+
+# 13 y 14. Crear al menos dos objetos de cada subclase y almacenarlos en recursos
+recursos = [
+    Ordenador("PC-01", "Workstation Alpha", "Dell", 250, 50, "Intel Core i7", 32, "Windows 11"),
+    Ordenador("PC-02", "Workstation Beta", "Lenovo", 300, 40, "AMD Ryzen 9", 64, "Ubuntu 24.04"),
+    Servidor("SRV-01", "Nodo Spark Master", "HPE", 700, 60, 2, 128, 4),
+    Servidor("SRV-02", "Nodo Hadoop Data", "Dell EMC", 850, 60, 4, 256, 16),
+    DispositivoEdge("EDGE-01", "Jetson Orin 1", "NVIDIA", 40, 100, "Ampere 1024-core", 32, "Visión artificial"),
+    DispositivoEdge("EDGE-02", "Jetson Nano 2", "NVIDIA", 15, 120, "Maxwell 128-core", 4, "Detección de anomalías"),
+]
+
+print("========== LABORATORIO BIG DATA ==========\n")
+
+consumo_total = 0.0
+conteo_ordenadores = 0
+conteo_servidores = 0
+conteo_edge = 0
+recurso_mayor_consumo = recursos[0]
+
+# 15, 16, 17, 18 y 19. Recorrer, mostrar datos, calcular consumos y contar tipos
+for recurso in recursos:
+    recurso.mostrar_informacion()
+    consumo = recurso.calcular_consumo()
+    print(f"Consumo acumulado: {consumo:.2f} kWh\n")
+
+    consumo_total += consumo
+
+    if consumo > recurso_mayor_consumo.calcular_consumo():
+        recurso_mayor_consumo = recurso
+
+    if isinstance(recurso, Ordenador):
+        conteo_ordenadores += 1
+    elif isinstance(recurso, Servidor):
+        conteo_servidores += 1
+    elif isinstance(recurso, DispositivoEdge):
+        conteo_edge += 1
+
+print("========== RESUMEN DEL LABORATORIO ==========\n")
+print(f"Ordenadores: {conteo_ordenadores}")
+print(f"Servidores: {conteo_servidores}")
+print(f"Dispositivos Edge: {conteo_edge}\n")
+print(f"Consumo total: {consumo_total:.2f} kWh")
+print(f"Dispositivo de mayor consumo: {recurso_mayor_consumo.id_recurso} ({recurso_mayor_consumo.calcular_consumo():.2f} kWh)")
