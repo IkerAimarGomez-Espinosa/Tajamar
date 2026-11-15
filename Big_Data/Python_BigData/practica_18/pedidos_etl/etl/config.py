@@ -1,0 +1,2 @@
+﻿IVA = 0.21
+ESTADO_CANCELADO = "cancelado"
