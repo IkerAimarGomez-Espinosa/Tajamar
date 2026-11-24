@@ -20,8 +20,23 @@
               "icon": "lucide-file",
               "title": "Practica_20_Documentacion"
             }
+          },
+          {
+            "id": "6ac09184f1c1ea2c",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Big_Data/DP-750/Laboratorios/Laboratorio12/Laboratorio12.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Laboratorio12"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -188,8 +203,10 @@
       "bases:Crear nueva base": false
     }
   },
-  "active": "db0705b8229e023a",
+  "active": "6ac09184f1c1ea2c",
   "lastOpenFiles": [
+    "Big_Data/DP-750/Laboratorios/Laboratorio11/Laboratorio11.pdf",
+    "Big_Data/DP-750/Laboratorios/Laboratorio12/Laboratorio12.md",
     "pruebas/ejercicio3 2.md",
     "Big_Data/DP-750/Practicas/Practica20/Practica_20_Documentacion.md",
     "pruebas/ejercicio3 1.md",
