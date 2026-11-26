@@ -1,0 +1,21 @@
+relationship 7e3dafed-2858-2ce2-dc99-f2cc996512f1
+	fromColumn: Fact_Sales.OrderDateKey
+	toColumn: Dim_Date.DateKey
+
+relationship 8b882210-dc96-ab0c-bf24-dc9b7d870bd5
+	isActive: false
+	fromColumn: Fact_Sales.ShipDateKey
+	toColumn: Dim_Date.DateKey
+
+relationship 49f90b27-e787-7590-c1cf-8e5f10f6cbe1
+	fromColumn: Fact_Sales.Product_SK
+	toColumn: Dim_Product.Product_SK
+
+relationship 8496e2cb-2f25-4f0a-139e-89e5b1ead7b4
+	fromColumn: Fact_Sales.Customer_SK
+	toColumn: Dim_Customer.Customer_SK
+
+relationship c6615c82-a320-5181-03c9-865952116f05
+	fromColumn: Fact_Sales.Store_SK
+	toColumn: Dim_Store.Store_SK
+

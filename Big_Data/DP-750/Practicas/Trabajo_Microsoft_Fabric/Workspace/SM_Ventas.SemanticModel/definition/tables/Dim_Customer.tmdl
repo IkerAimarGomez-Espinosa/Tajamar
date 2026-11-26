@@ -1,0 +1,143 @@
+table Dim_Customer
+	lineageTag: d117dfd4-b455-4ee0-af04-176a7be7cf51
+	sourceLineageTag: [gold].[Dim_Customer]
+
+	column Customer_SK
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 4abee5bc-b990-4b62-a386-786fc0afda63
+		sourceLineageTag: Customer_SK
+		summarizeBy: none
+		sourceColumn: Customer_SK
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerCode
+		dataType: string
+		sourceProviderType: varchar(10)
+		lineageTag: 0418a8f4-d9bf-41b9-941e-2fef3531db6e
+		sourceLineageTag: CustomerCode
+		summarizeBy: none
+		sourceColumn: CustomerCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column FullName
+		dataType: string
+		sourceProviderType: varchar(100)
+		lineageTag: a89b8b38-4e70-4207-97d8-fbe9f452fc2c
+		sourceLineageTag: FullName
+		summarizeBy: none
+		sourceColumn: FullName
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: f503c282-f45b-4916-b90f-5b783e725608
+		sourceLineageTag: City
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: 5e25e586-ffcf-471d-888d-5a9143a50a1d
+		sourceLineageTag: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		dataType: string
+		sourceProviderType: varchar(30)
+		lineageTag: 4c43aa4f-8c4c-4cba-a5a1-0235f7b257bf
+		sourceLineageTag: Segment
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		sourceProviderType: varchar(100)
+		lineageTag: 609b3879-4a78-467d-858e-ef145abf82ca
+		sourceLineageTag: Email
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column RecStartDate
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 1893fe28-2741-4b70-9356-9cbf1e22abcd
+		sourceLineageTag: RecStartDate
+		summarizeBy: none
+		sourceColumn: RecStartDate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column RecEndDate
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 8cfe2281-5311-4765-831d-32e944656ee0
+		sourceLineageTag: RecEndDate
+		summarizeBy: none
+		sourceColumn: RecEndDate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column RecIsCurrent
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 72c02ff5-9230-4b1f-8f06-622a864125de
+		sourceLineageTag: RecIsCurrent
+		summarizeBy: none
+		sourceColumn: RecIsCurrent
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column RecUpdatedDate
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 99bcb4f3-0379-4ac1-86b3-bd82eb700de9
+		sourceLineageTag: RecUpdatedDate
+		summarizeBy: none
+		sourceColumn: RecUpdatedDate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Customer = entity
+		mode: directLake
+		source
+			entityName: Dim_Customer
+			schemaName: gold
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

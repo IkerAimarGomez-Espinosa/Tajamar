@@ -1,0 +1,104 @@
+table Dim_Product
+	lineageTag: b3d59713-4702-421e-b5a8-aaa270e62ed3
+	sourceLineageTag: [gold].[Dim_Product]
+
+	column Product_SK
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 5d79dc1e-eaf7-44dc-80b1-10e94299efb2
+		sourceLineageTag: Product_SK
+		summarizeBy: none
+		sourceColumn: Product_SK
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCode
+		dataType: string
+		sourceProviderType: varchar(10)
+		lineageTag: 6e206d3d-7c9a-4981-8b41-2c27a1338f39
+		sourceLineageTag: ProductCode
+		summarizeBy: none
+		sourceColumn: ProductCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		sourceProviderType: varchar(100)
+		lineageTag: 810deadd-f818-4590-90c9-3e7b83aa26f2
+		sourceLineageTag: ProductName
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcategory
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: ea4964dc-05e8-4b39-b08d-e347ec2fdd7e
+		sourceLineageTag: Subcategory
+		summarizeBy: none
+		sourceColumn: Subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: aa87d156-a3e7-41ac-bcbd-82fa432a4a0f
+		sourceLineageTag: Category
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: f8677d04-a380-4a37-b08f-d5c38efb7fa5
+		sourceLineageTag: Brand
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column ListPrice
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(10, 2)
+		lineageTag: 1f269812-315a-4fb3-b921-cb7ce80e4c5a
+		sourceLineageTag: ListPrice
+		summarizeBy: none
+		sourceColumn: ListPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column RecUpdatedDate
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: f37d8125-50d8-4774-9853-3cd52a87d428
+		sourceLineageTag: RecUpdatedDate
+		summarizeBy: none
+		sourceColumn: RecUpdatedDate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Product = entity
+		mode: directLake
+		source
+			entityName: Dim_Product
+			schemaName: gold
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,194 @@
+table Dim_Date
+	lineageTag: 1020ac9b-96a0-482d-83aa-8c3cfd7216ee
+	sourceLineageTag: [gold].[Dim_Date]
+	dataCategory: Time
+
+	column DateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 4e0ac550-2900-4c1d-bfd1-474a63d45413
+		sourceLineageTag: DateKey
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column FullDate
+		dataType: dateTime
+		isKey
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 5f3e6e71-e94c-48e9-afa8-bfe9b92324ea
+		sourceLineageTag: FullDate
+		summarizeBy: none
+		sourceColumn: FullDate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: e832a9e2-78be-4459-b11b-f04684fe81b2
+		sourceLineageTag: Year
+		summarizeBy: none
+		sourceColumn: Year
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: ce8f76ce-e694-4ea7-820e-a98b648e214e
+		sourceLineageTag: Quarter
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuarterName
+		dataType: string
+		sourceProviderType: varchar(2)
+		lineageTag: 05be2178-fa95-41f4-8cac-a962a51f7cef
+		sourceLineageTag: QuarterName
+		summarizeBy: none
+		sourceColumn: QuarterName
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 4e760a19-7f56-438e-a5e8-f12a42bca9b8
+		sourceLineageTag: Month
+		summarizeBy: none
+		sourceColumn: Month
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		sourceProviderType: varchar(20)
+		lineageTag: 9997d4b2-d1e2-4a86-b321-4673c54eeb5a
+		sourceLineageTag: MonthName
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: Month
+
+		changedProperty = IsHidden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonth
+		dataType: string
+		sourceProviderType: varchar(7)
+		lineageTag: a88ea720-b4bd-4ae4-b034-a33789eb1c9a
+		sourceLineageTag: YearMonth
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 9cd80eff-1273-49c2-a089-9d645aa45455
+		sourceLineageTag: Day
+		summarizeBy: none
+		sourceColumn: Day
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeek
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 629a4bfa-1c09-40c1-b34e-a871ec7a2705
+		sourceLineageTag: DayOfWeek
+		summarizeBy: none
+		sourceColumn: DayOfWeek
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayName
+		dataType: string
+		sourceProviderType: varchar(20)
+		lineageTag: d27a16a8-b385-459d-9a72-9e701ad1db38
+		sourceLineageTag: DayName
+		summarizeBy: none
+		sourceColumn: DayName
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWeekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 4fca95b0-5f0b-4c38-bffa-cc097546b94a
+		sourceLineageTag: IsWeekend
+		summarizeBy: none
+		sourceColumn: IsWeekend
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy Calendario
+		lineageTag: 341c7e19-495c-4689-ae54-f5137d3a4f7e
+
+		level Year
+			lineageTag: af45d08a-21d0-445d-a16e-1428eed65cb6
+			column: Year
+
+		level QuarterName
+			lineageTag: 60d566a7-d7a8-4bcc-b699-dd1c9afd846f
+			column: QuarterName
+
+		level MonthName
+			lineageTag: 6a151db6-deb9-4406-ac35-971f8e1a3156
+			column: MonthName
+
+		level Day
+			lineageTag: 9c61743d-45f4-4430-8e82-04991f0e7b62
+			column: Day
+
+		changedProperty = Name
+
+	partition Dim_Date = entity
+		mode: directLake
+		source
+			entityName: Dim_Date
+			schemaName: gold
+			expressionSource: DatabaseQuery
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
