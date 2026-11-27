@@ -1,0 +1,127 @@
+table _Medidas
+	lineageTag: 8a8835f3-a26c-4b08-a2a3-96392b1897b8
+
+	measure 'Ventas Netas' = SUM ( Fact_Sales[NetAmount] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a405d8c9-8e7a-4853-8347-919888299880
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Ventas Brutas' = SUM ( Fact_Sales[GrossAmount] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: e1ecb3d3-623e-4b0f-b640-eebbc4e01fa0
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Unidades = SUM ( Fact_Sales[Quantity] )
+		formatString: #,0
+		lineageTag: 778dee47-2c4d-4f1b-b934-835d48e5ad2f
+
+	measure 'Descuento Total' = SUM ( Fact_Sales[DiscountAmount] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 3ccc91f9-9d69-41f0-8f22-0a42e52e6469
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Nº Pedidos' = DISTINCTCOUNT ( Fact_Sales[OrderNumber] )
+		formatString: #,0
+		lineageTag: 435de2e5-e719-45e7-a8f0-1d75facb5e3f
+
+	measure 'Nº Líneas' = COUNTROWS ( Fact_Sales )
+		formatString: #,0
+		lineageTag: 4da867af-581e-4272-8064-91ae9bd32514
+
+	measure '% Descuento' =
+			
+			DIVIDE (
+			    [Descuento Total],
+			    [Ventas Brutas]
+			)
+		formatString: 0.0%
+		lineageTag: a8451deb-6de1-4bdc-b32a-087682251c8f
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Ticket Medio' =
+			
+			DIVIDE (
+			    [Ventas Netas],
+			    [Nº Pedidos]
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 87fe8148-66a5-4812-a480-e3aee2518af2
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Ventas por Fecha de Envío' =
+			
+			CALCULATE (
+			    [Ventas Netas],
+			    USERELATIONSHIP ( Fact_Sales[ShipDateKey], Dim_Date[DateKey] )
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: c27363cf-ac25-4ee0-9c2e-3477d1614a5f
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Días Medios de Envío' =
+			
+			AVERAGEX (
+			    Fact_Sales,
+			    DATEDIFF (
+			        RELATED ( Dim_Date[FullDate] ),
+			        CALCULATE ( MAX ( Dim_Date[FullDate] ),
+			                    USERELATIONSHIP ( Fact_Sales[ShipDateKey], Dim_Date[DateKey] ) ),
+			        DAY
+			    )
+			)
+		lineageTag: a5fae4dd-ab77-4a53-b541-c8bf33dc3856
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ventas Netas AA' =
+			
+			CALCULATE (
+			    [Ventas Netas],
+			    SAMEPERIODLASTYEAR ( Dim_Date[FullDate] )
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: b2ec500f-48d9-461c-bea1-07cefaf31c35
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Variación YoY %' =
+			
+			VAR Actual = [Ventas Netas]
+			VAR Anterior = [Ventas Netas AA]
+			RETURN
+			    DIVIDE ( Actual - Anterior, Anterior )
+		formatString: 0.0%
+		lineageTag: 7ff7470e-1f6b-488a-93b4-d85fa21f1e53
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Ventas Netas YTD' =
+			
+			TOTALYTD ( [Ventas Netas], Dim_Date[FullDate] )
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 0e438d24-098c-4daa-ae93-c518d90713d8
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: e68ac64b-2efa-40a4-b940-588733308a60
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 4a8a063c10b647b583b80632eebc2966
+

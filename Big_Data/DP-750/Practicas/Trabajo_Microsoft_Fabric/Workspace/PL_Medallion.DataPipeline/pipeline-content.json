@@ -1,0 +1,204 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "740497dd-0e68-a264-403f-ed7accfb1247",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "NB_01_Bronze_Ingesta",
+        "dependsOn": []
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "5bec657e-d65d-b1ed-4b87-cc399d6b7572",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "NB_02_Silver_Limpieza",
+        "dependsOn": [
+          {
+            "activity": "NB_01_Bronze_Ingesta",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "SqlServerStoredProcedure",
+        "typeProperties": {
+          "storedProcedureName": "gold.sp_Load_Dim_Product"
+        },
+        "linkedService": {
+          "name": "WH_Gold",
+          "properties": {
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "artifactId": "92dc4998-9f47-a5be-4717-29fd284de176",
+              "endpoint": "jcpfc2htqnpuhi4kdj5ko65jq4-dhl4d3jvineuvky3psinp6qcfm.datawarehouse.fabric.microsoft.com",
+              "workspaceId": "00000000-0000-0000-0000-000000000000"
+            },
+            "annotations": []
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "sp_Load_Dim_Product",
+        "dependsOn": [
+          {
+            "activity": "NB_02_Silver_Limpieza",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "SqlServerStoredProcedure",
+        "typeProperties": {
+          "storedProcedureName": "gold.sp_Load_Dim_Customer"
+        },
+        "linkedService": {
+          "name": "WH_Gold",
+          "properties": {
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "artifactId": "92dc4998-9f47-a5be-4717-29fd284de176",
+              "endpoint": "jcpfc2htqnpuhi4kdj5ko65jq4-dhl4d3jvineuvky3psinp6qcfm.datawarehouse.fabric.microsoft.com",
+              "workspaceId": "00000000-0000-0000-0000-000000000000"
+            },
+            "annotations": []
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "sp_Load_Dim_Customer",
+        "dependsOn": [
+          {
+            "activity": "sp_Load_Dim_Product",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "SqlServerStoredProcedure",
+        "typeProperties": {
+          "storedProcedureName": "gold.sp_Load_Fact_Sales"
+        },
+        "linkedService": {
+          "name": "WH_Gold",
+          "properties": {
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "artifactId": "92dc4998-9f47-a5be-4717-29fd284de176",
+              "endpoint": "jcpfc2htqnpuhi4kdj5ko65jq4-dhl4d3jvineuvky3psinp6qcfm.datawarehouse.fabric.microsoft.com",
+              "workspaceId": "00000000-0000-0000-0000-000000000000"
+            },
+            "annotations": []
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "sp_Load_Fact_Sales",
+        "dependsOn": [
+          {
+            "activity": "sp_Load_Dim_Customer",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "PBISemanticModelRefresh",
+        "typeProperties": {
+          "method": "POST",
+          "groupId": "00000000-0000-0000-0000-000000000000",
+          "datasetId": "c2dfab95-7efb-8f14-43d4-32c463833d34",
+          "commitMode": "Transactional",
+          "waitOnCompletion": true,
+          "operationType": "SemanticModelRefresh"
+        },
+        "externalReferences": {
+          "connection": "aa09b378-4390-4cbc-8522-2084f58bac51"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Semantic model refresh1",
+        "dependsOn": [
+          {
+            "activity": "sp_Load_Fact_Sales",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Office365Email",
+        "typeProperties": {
+          "body": "<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;El pipeline PL_Medallion ha finalizado correctamente.</p>\n<p><br></p>\n<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Resumen de la carga:</p>\n<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Bronze: ingesta completada</p>\n<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Silver: limpieza y conformación completada</p>\n<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Gold: dimensiones y Fact_Sales cargados</p>\n<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Semantic model SM_Ventas actualizado (Direct Lake framing)</p>",
+          "to": "ikeraimar.gomez-espinosa@tajamar365.com",
+          "subject": "PL_Medallion completado"
+        },
+        "externalReferences": {
+          "connection": "e2f16903-8f00-42d5-a6e7-26d371b0268a"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Outlook",
+        "dependsOn": [
+          {
+            "activity": "Semantic model refresh1",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

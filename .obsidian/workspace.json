@@ -4,21 +4,19 @@
     "type": "split",
     "children": [
       {
-        "id": "4f773896d70c09ae",
+        "id": "183a4d494ef966a2",
         "type": "tabs",
         "children": [
           {
-            "id": "db0705b8229e023a",
+            "id": "82fba977b2a9460d",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "pdf",
               "state": {
-                "file": "Big_Data/DP-750/Practicas/Practica20/Practica_20_Documentacion.md",
-                "mode": "source",
-                "source": false
+                "file": "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Documentos_Presentacion/memoria_tecnica_practica_23_microsoft_fabric.pdf"
               },
-              "icon": "lucide-file",
-              "title": "Practica_20_Documentacion"
+              "icon": "lucide-file-text",
+              "title": "memoria_tecnica_practica_23_microsoft_fabric"
             }
           }
         ]
@@ -188,10 +186,32 @@
       "bases:Crear nueva base": false
     }
   },
-  "active": "db0705b8229e023a",
+  "active": "82fba977b2a9460d",
   "lastOpenFiles": [
-    "pruebas/ejercicio3 2.md",
+    "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Documentos_Presentacion/memoria_tecnica_practica_23_microsoft_fabric.md",
+    "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Documentos_Presentacion/memoria_tecnica_practica_23_microsoft_fabric.pdf",
+    "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Documentos_Presentacion/memoria_t_cnica_pr_ctica_23_microsoft_fabric.md",
+    "file:C:/Users/Iker/Downloads/memoria_t_cnica_pr_ctica_23_microsoft_fabric.md",
+    "Big_Data/DP-750/Laboratorios/Laboratorio11/Laboratorio11.pdf",
+    "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/memoria_t_cnica_pr_ctica_23_microsoft_fabric.md",
+    "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Documentos_Presentacion",
+    "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Documentos_Tecnicos",
+    "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Nueva carpeta",
+    "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Documentos_Presentación",
+    "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Imagenes/7_2_Pagina_3.png",
+    "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Imagenes/7_2_Pagina_2.png",
+    "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Imagenes/7_2_Pagina_1.png",
+    "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Imagenes/7_1_1_Create_RPT_Ventas.png",
+    "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Imagenes/6_5_1_Query_Validacion_Cruzada.png",
+    "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Imagenes/6_4_9_No_Lineas_Formato.png",
+    "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Imagenes/6_4_8_Dias_Medios_Envio_Mostrar.png",
+    "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Imagenes/6_4_7_Descuento_Total_Formato.png",
+    "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Imagenes/6_4_6_Descuento_Formato.png",
+    "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Imagenes/6_4_5_Medidas_Time_intelligence_Introducidas.png",
+    "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Imagenes",
+    "Big_Data/DP-750/Laboratorios/Laboratorio12/Laboratorio12.md",
     "Big_Data/DP-750/Practicas/Practica20/Practica_20_Documentacion.md",
+    "pruebas/ejercicio3 2.md",
     "pruebas/ejercicio3 1.md",
     "pruebas/ejercicio3.md",
     "pruebas/ejercicio3/csv_cargados_correctamente.png.md",

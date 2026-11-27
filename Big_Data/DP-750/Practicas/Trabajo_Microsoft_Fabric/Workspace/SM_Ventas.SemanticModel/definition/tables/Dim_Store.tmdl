@@ -1,0 +1,91 @@
+table Dim_Store
+	lineageTag: d5df7521-db2b-428e-b591-8fac94c2abd8
+	sourceLineageTag: [gold].[Dim_Store]
+
+	column Store_SK
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 0883a2d1-3e64-4915-bcd2-840c87a9ce5c
+		sourceLineageTag: Store_SK
+		summarizeBy: none
+		sourceColumn: Store_SK
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreCode
+		dataType: string
+		sourceProviderType: varchar(10)
+		lineageTag: 1fdc857d-754f-4710-af89-b9e8f49a3d09
+		sourceLineageTag: StoreCode
+		summarizeBy: none
+		sourceColumn: StoreCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreName
+		dataType: string
+		sourceProviderType: varchar(100)
+		lineageTag: bbe52c2c-8d6b-4012-81e2-e40ad4e14a29
+		sourceLineageTag: StoreName
+		summarizeBy: none
+		sourceColumn: StoreName
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: 44736d44-c1a6-43e6-a2ac-804e522daf76
+		sourceLineageTag: City
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: e6e2d230-62c2-44a2-8f82-64472d93501e
+		sourceLineageTag: Region
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channel
+		dataType: string
+		sourceProviderType: varchar(20)
+		lineageTag: 40ee5b5f-a799-43c3-af3a-011502d65123
+		sourceLineageTag: Channel
+		summarizeBy: none
+		sourceColumn: Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column RecUpdatedDate
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: dbd56646-6d12-4596-978b-9cd29abdff80
+		sourceLineageTag: RecUpdatedDate
+		summarizeBy: none
+		sourceColumn: RecUpdatedDate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Store = entity
+		mode: directLake
+		source
+			entityName: Dim_Store
+			schemaName: gold
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+
