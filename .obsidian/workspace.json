@@ -11,12 +11,14 @@
             "id": "82fba977b2a9460d",
             "type": "leaf",
             "state": {
-              "type": "pdf",
+              "type": "markdown",
               "state": {
-                "file": "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Documentos_Presentacion/memoria_tecnica_practica_23_microsoft_fabric.pdf"
+                "file": "Big_Data/DP-750/Practicas/dp750-boxscout-project/docs/memoria_proyecto_final_dp_750_boxscout_analytics.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-file-text",
-              "title": "memoria_tecnica_practica_23_microsoft_fabric"
+              "icon": "lucide-file",
+              "title": "memoria_proyecto_final_dp_750_boxscout_analytics"
             }
           }
         ]
@@ -188,6 +190,16 @@
   },
   "active": "82fba977b2a9460d",
   "lastOpenFiles": [
+    "Big_Data/DP-750/Practicas/dp750-boxscout-project/docs/img/06_gold_mart_analytics.png",
+    "Big_Data/DP-750/Practicas/dp750-boxscout-project/docs/img/05_lakeflow_job_dag.png",
+    "Big_Data/DP-750/Practicas/dp750-boxscout-project/docs/img/04_data_lineage_graph.png",
+    "Big_Data/DP-750/Practicas/dp750-boxscout-project/docs/img/03_delta_history_merge.png",
+    "Big_Data/DP-750/Practicas/dp750-boxscout-project/docs/img/01_unity_catalog_explorer.png",
+    "Big_Data/DP-750/Practicas/dp750-boxscout-project/docs/img/02_silver_quality_quarantine.png",
+    "Big_Data/DP-750/Practicas/dp750-boxscout-project/docs/img",
+    "Big_Data/DP-750/Practicas/dp750-boxscout-project/docs/Nueva carpeta",
+    "Big_Data/DP-750/Practicas/dp750-boxscout-project/docs",
+    "Big_Data/DP-750/Practicas/dp750-boxscout-project/Nueva carpeta",
     "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Documentos_Presentacion/memoria_tecnica_practica_23_microsoft_fabric.md",
     "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Documentos_Presentacion/memoria_tecnica_practica_23_microsoft_fabric.pdf",
     "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Documentos_Presentacion/memoria_t_cnica_pr_ctica_23_microsoft_fabric.md",
@@ -203,19 +215,11 @@
     "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Imagenes/7_2_Pagina_1.png",
     "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Imagenes/7_1_1_Create_RPT_Ventas.png",
     "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Imagenes/6_5_1_Query_Validacion_Cruzada.png",
-    "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Imagenes/6_4_9_No_Lineas_Formato.png",
-    "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Imagenes/6_4_8_Dias_Medios_Envio_Mostrar.png",
-    "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Imagenes/6_4_7_Descuento_Total_Formato.png",
-    "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Imagenes/6_4_6_Descuento_Formato.png",
-    "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Imagenes/6_4_5_Medidas_Time_intelligence_Introducidas.png",
-    "Big_Data/DP-750/Practicas/Trabajo_Microsoft_Fabric/Imagenes",
     "Big_Data/DP-750/Laboratorios/Laboratorio12/Laboratorio12.md",
     "Big_Data/DP-750/Practicas/Practica20/Practica_20_Documentacion.md",
     "pruebas/ejercicio3 2.md",
     "pruebas/ejercicio3 1.md",
     "pruebas/ejercicio3.md",
-    "pruebas/ejercicio3/csv_cargados_correctamente.png.md",
-    "pruebas/ejercicio3",
-    "pruebas"
+    "pruebas/ejercicio3/csv_cargados_correctamente.png.md"
   ]
 }

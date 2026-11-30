@@ -1,0 +1,50 @@
+{
+  "name": "DP750_BoxScout_Medallion_Pipeline",
+  "parameters": [
+    {
+      "name": "catalog_name",
+      "default": "dp750_boxscout"
+    },
+    {
+      "name": "batch_id",
+      "default": "lote1"
+    }
+  ],
+  "tasks": [
+    {
+      "task_key": "01_ingesta_bronze",
+      "notebook_task": {
+        "notebook_path": "/Workspace/Users/<tu_usuario>/dp750-boxscout-project/notebooks/01_ingesta_bronze",
+        "source": "WORKSPACE"
+      },
+      "max_retries": 1,
+      "min_retry_interval_millis": 30000
+    },
+    {
+      "task_key": "02_limpieza_silver",
+      "depends_on": [
+        {
+          "task_key": "01_ingesta_bronze"
+        }
+      ],
+      "notebook_task": {
+        "notebook_path": "/Workspace/Users/<tu_usuario>/dp750-boxscout-project/notebooks/02_limpieza_silver",
+        "source": "WORKSPACE"
+      },
+      "max_retries": 1,
+      "min_retry_interval_millis": 30000
+    },
+    {
+      "task_key": "03_modelado_gold",
+      "depends_on": [
+        {
+          "task_key": "02_limpieza_silver"
+        }
+      ],
+      "notebook_task": {
+        "notebook_path": "/Workspace/Users/<tu_usuario>/dp750-boxscout-project/notebooks/03_modelado_gold",
+        "source": "WORKSPACE"
+      }
+    }
+  ]
+}
