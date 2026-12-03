@@ -1,0 +1,7 @@
+[
+  {"paso": "PS-01", "peaje": "P-NORTE", "momento": "2026-11-30T07:02:00Z", "importe": 3.40},
+  {"paso": "PS-02", "peaje": "P-SUR",   "momento": "2026-11-30T07:08:00Z", "importe": 2.10},
+  {"paso": "PS-03", "peaje": "P-NORTE", "momento": "2026-11-30T07:14:00Z", "importe": 3.40},
+  {"paso": "PS-04", "peaje": "P-NORTE", "momento": "2026-11-30T07:21:00Z", "importe": 5.80},
+  {"paso": "PS-05", "peaje": "P-SUR",   "momento": "2026-11-30T07:36:00Z", "importe": 2.10}
+]

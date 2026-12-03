@@ -1,0 +1,13 @@
+----------------------------------------------------------------
+Thu Dec 03 10:47:13 CET 2026:
+Booting Derby version The Apache Software Foundation - Apache Derby - 10.16.1.1 - (1901046): instance a816c00e-01a2-3b4d-0486-000001ece368 
+on database directory C:\SparkLocal\workspace\datos\metastore\metastore_db with class loader jdk.internal.loader.ClassLoaders$AppClassLoader@511d50c0 
+Loaded from file:/C:/SparkLocal/spark/jars/derby-10.16.1.1.jar
+java.vendor=Eclipse Adoptium
+java.runtime.version=17.0.21+9
+user.dir=c:\SparkLocal\kafka
+os.name=Windows 11
+os.arch=amd64
+os.version=10.0
+derby.system.home=null
+Database Class Loader started - derby.database.classpath=''
