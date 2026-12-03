@@ -1,0 +1,401 @@
+contenido_id,titulo,tipo,genero,origen,duracion_min,fecha_estreno
+K0000,El último Faro,Serie,Thriller,Original NébulaPlay,52,2025-10-03
+K0001,La noche de Orión,Película,Comedia,Licenciado,110,2024-06-01
+K0002,Crónicas de Nébula,Película,Comedia,Licenciado,124,2024-06-01
+K0003,Crónicas de Sierra Negra,Serie,Ciencia ficción,Licenciado,53,2026-03-01
+K0004,Código Andrómeda,Serie,Ciencia ficción,Original NébulaPlay,40,2025-02-23
+K0005,La caída de Neón,Película,Acción,Licenciado,117,2024-06-01
+K0006,Fútbol en directo · Evento 006,Deporte en directo,Fútbol,Licenciado,110,2025-03-16
+K0007,Rumbo a Las Cumbres,Película,Drama,Licenciado,136,2025-11-01
+K0008,Código Neón,Documental,Naturaleza,Licenciado,76,2025-12-25
+K0009,Los hijos de Madrid 2049,Serie,Comedia,Licenciado,40,2024-06-01
+K0010,La caída de Madrid 2049,Serie,Ciencia ficción,Original NébulaPlay,42,2024-06-01
+K0011,La sombra de Lisboa,Documental,Sociedad,Licenciado,43,2024-06-01
+K0012,Proyecto Madrid 2049,Película,Acción,Licenciado,117,2024-06-01
+K0013,Código Cartagena,Película,Terror,Licenciado,106,2024-06-01
+K0014,La sombra de Madrid 2049,Serie,Comedia,Licenciado,33,2024-06-01
+K0015,La sombra de Andrómeda,Serie,Comedia,Licenciado,58,2026-05-29
+K0016,La caída de Las Islas,Película,Animación,Licenciado,110,2025-01-08
+K0017,El secreto de Nébula,Serie,Thriller,Licenciado,37,2024-06-01
+K0018,La sombra de Sierra Negra,Serie,True crime,Licenciado,58,2025-07-15
+K0019,La sombra de Nébula,Película,Acción,Licenciado,134,2025-01-19
+K0020,Baloncesto en directo · Evento 020,Deporte en directo,Baloncesto,Licenciado,112,2024-06-01
+K0021,Fútbol en directo · Evento 021,Deporte en directo,Fútbol,Licenciado,102,2026-06-13
+K0022,La caída de Cobalto,Película,Animación,Licenciado,86,2024-06-01
+K0023,Operación Sierra Negra,Serie,Comedia,Licenciado,58,2024-06-01
+K0024,Los hijos de Las Cumbres,Serie,Thriller,Licenciado,38,2025-11-19
+K0025,Código Orión,Película,Terror,Licenciado,130,2024-06-01
+K0026,Código Las Cumbres,Serie,Drama,Licenciado,47,2026-07-06
+K0027,La sombra de Valparaíso,Serie,Thriller,Licenciado,30,2025-02-20
+K0028,El secreto de Neón,Serie,Ciencia ficción,Original NébulaPlay,41,2025-01-28
+K0029,Motor en directo · Evento 029,Deporte en directo,Motor,Licenciado,97,2024-06-01
+K0030,Código Madrid 2049,Serie,Ciencia ficción,Licenciado,45,2025-09-21
+K0031,Rumbo a Valparaíso,Serie,Ciencia ficción,Licenciado,48,2025-10-21
+K0032,Código Valparaíso,Documental,Sociedad,Licenciado,80,2026-04-10
+K0033,Operación Orión,Película,Acción,Licenciado,109,2024-06-01
+K0034,Más allá de Mercurio,Película,Drama,Original NébulaPlay,136,2024-06-01
+K0035,El último Mercurio,Serie,Comedia,Licenciado,48,2024-06-01
+K0036,Tenis en directo · Evento 036,Deporte en directo,Tenis,Licenciado,106,2026-06-20
+K0037,Baloncesto en directo · Evento 037,Deporte en directo,Baloncesto,Licenciado,116,2024-06-01
+K0038,Código Lisboa,Película,Terror,Licenciado,115,2024-06-01
+K0039,Motor en directo · Evento 039,Deporte en directo,Motor,Licenciado,113,2025-01-27
+K0040,Código Faro,Película,Animación,Licenciado,86,2025-10-03
+K0041,Código Nébula,Serie,True crime,Original NébulaPlay,44,2025-03-07
+K0042,Rumbo a Atlántida,Película,Acción,Licenciado,99,2024-06-01
+K0043,Crónicas de Aurora,Película,Terror,Licenciado,117,2024-06-01
+K0044,Los hijos de Aurora,Serie,Comedia,Original NébulaPlay,41,2025-09-25
+K0045,Más allá de Las Islas,Película,Animación,Original NébulaPlay,139,2026-06-25
+K0046,El último Neón,Serie,True crime,Original NébulaPlay,58,2024-06-01
+K0047,Código Tormenta,Documental,Naturaleza,Licenciado,65,2024-06-01
+K0048,Los hijos de Andrómeda,Película,Acción,Licenciado,122,2025-11-26
+K0049,La noche de Madrid 2049,Serie,Comedia,Licenciado,33,2024-06-01
+K0050,Tenis en directo · Evento 050,Deporte en directo,Tenis,Licenciado,111,2025-03-20
+K0051,Baloncesto en directo · Evento 051,Deporte en directo,Baloncesto,Licenciado,120,2026-08-12
+K0052,Los hijos de Sierra Negra,Película,Terror,Licenciado,130,2024-06-01
+K0053,El último Medianoche,Serie,Comedia,Licenciado,52,2025-12-02
+K0054,Proyecto Andrómeda,Película,Comedia,Licenciado,114,2025-04-07
+K0055,Rumbo a Medianoche,Serie,Drama,Licenciado,49,2024-06-01
+K0056,Código Cobalto,Serie,Ciencia ficción,Original NébulaPlay,30,2025-05-15
+K0057,La caída de Valparaíso,Serie,Ciencia ficción,Original NébulaPlay,42,2024-06-01
+K0058,Operación Lisboa,Serie,True crime,Licenciado,50,2024-06-01
+K0059,Operación Mercurio,Película,Terror,Licenciado,99,2025-09-26
+K0060,Rumbo a Las Islas,Serie,Thriller,Licenciado,41,2025-01-15
+K0061,El secreto de Las Cumbres,Serie,Drama,Licenciado,32,2026-02-24
+K0062,Los hijos de Lisboa,Película,Terror,Licenciado,114,2024-06-01
+K0063,Crónicas de Las Islas,Documental,Sociedad,Licenciado,46,2024-06-01
+K0064,La caída de Faro,Documental,Historia,Licenciado,84,2026-05-06
+K0065,Crónicas de Atlántida,Película,Comedia,Licenciado,94,2025-04-26
+K0066,Motor en directo · Evento 066,Deporte en directo,Motor,Original NébulaPlay,101,2025-01-30
+K0067,Rumbo a Aurora,Película,Animación,Licenciado,89,2024-06-01
+K0068,Los hijos de Nébula,Película,Drama,Licenciado,132,2024-06-01
+K0069,La noche de Las Islas,Serie,Thriller,Licenciado,53,2024-06-01
+K0070,Los hijos de Atlántida,Serie,Drama,Licenciado,58,2025-11-24
+K0071,La sombra de Cobalto,Documental,Sociedad,Licenciado,72,2024-06-01
+K0072,Proyecto Las Islas,Serie,Ciencia ficción,Original NébulaPlay,45,2024-06-01
+K0073,Rumbo a Orión,Película,Drama,Original NébulaPlay,137,2026-05-18
+K0074,Crónicas de Faro,Película,Comedia,Licenciado,117,2024-06-01
+K0075,El secreto de Atlántida,Serie,Thriller,Licenciado,53,2025-09-18
+K0076,El secreto de Mercurio,Serie,Comedia,Original NébulaPlay,45,2025-06-11
+K0077,Operación Faro,Película,Drama,Licenciado,116,2024-06-01
+K0078,La noche de Andrómeda,Película,Animación,Licenciado,116,2025-12-15
+K0079,Proyecto Neón,Película,Drama,Licenciado,139,2024-06-01
+K0080,La sombra de Mercurio,Serie,True crime,Licenciado,51,2026-05-07
+K0081,Rumbo a Mercurio,Serie,True crime,Original NébulaPlay,47,2025-02-23
+K0082,Código Mercurio,Película,Drama,Licenciado,129,2024-06-01
+K0083,Crónicas de Las Cumbres,Serie,True crime,Original NébulaPlay,60,2026-03-12
+K0084,Rumbo a Cartagena,Serie,Thriller,Original NébulaPlay,45,2024-06-01
+K0085,Operación Cobalto,Película,Terror,Licenciado,112,2025-08-24
+K0086,Crónicas de Mercurio,Serie,Comedia,Licenciado,36,2024-06-01
+K0087,La noche de Atlántida,Película,Comedia,Licenciado,126,2026-04-25
+K0088,Operación Madrid 2049,Serie,Comedia,Original NébulaPlay,54,2025-08-13
+K0089,La noche de Faro,Serie,True crime,Licenciado,38,2024-06-01
+K0090,El secreto de Aurora,Documental,Naturaleza,Licenciado,75,2025-07-19
+K0091,Los hijos de Neón,Película,Animación,Licenciado,106,2025-01-16
+K0092,Crónicas de Cobalto,Documental,Sociedad,Licenciado,62,2024-06-01
+K0093,Proyecto Sierra Negra,Documental,Sociedad,Licenciado,83,2025-03-15
+K0094,El secreto de Valparaíso,Serie,True crime,Original NébulaPlay,60,2026-04-01
+K0095,Operación Aurora,Serie,Comedia,Licenciado,55,2026-07-20
+K0096,Operación Andrómeda,Película,Comedia,Original NébulaPlay,100,2025-07-28
+K0097,El último Andrómeda,Serie,Thriller,Licenciado,34,2024-06-01
+K0098,El último Tormenta,Serie,Ciencia ficción,Original NébulaPlay,54,2024-06-01
+K0099,Código Medianoche,Documental,Sociedad,Licenciado,87,2025-12-20
+K0100,Más allá de Aurora,Documental,Naturaleza,Licenciado,77,2025-08-05
+K0101,La noche de Medianoche,Serie,Ciencia ficción,Original NébulaPlay,53,2025-08-23
+K0102,Los hijos de Medianoche,Película,Comedia,Licenciado,118,2026-08-04
+K0103,Más allá de Madrid 2049,Película,Drama,Licenciado,121,2024-06-01
+K0104,Operación Atlántida,Película,Terror,Licenciado,103,2025-10-25
+K0105,Proyecto Cobalto,Serie,Thriller,Licenciado,44,2025-04-06
+K0106,La caída de Mercurio,Película,Terror,Original NébulaPlay,96,2024-06-01
+K0107,Los hijos de Cartagena,Documental,Sociedad,Licenciado,43,2025-12-23
+K0108,Proyecto Medianoche,Documental,Naturaleza,Licenciado,40,2025-05-22
+K0109,Crónicas de Andrómeda,Serie,Comedia,Licenciado,48,2024-06-01
+K0110,La sombra de Medianoche,Documental,Sociedad,Original NébulaPlay,63,2024-06-01
+K0111,La caída de Atlántida,Serie,Ciencia ficción,Licenciado,35,2024-06-01
+K0112,Más allá de Neón,Película,Acción,Licenciado,134,2026-05-21
+K0113,El último Lisboa,Película,Drama,Licenciado,106,2026-05-13
+K0114,Más allá de Cartagena,Serie,Thriller,Licenciado,31,2025-07-11
+K0115,La sombra de Cartagena,Documental,Historia,Licenciado,89,2026-05-07
+K0116,La noche de Sierra Negra,Película,Animación,Licenciado,101,2025-06-16
+K0117,Tenis en directo · Evento 117,Deporte en directo,Tenis,Licenciado,109,2024-06-01
+K0118,Fútbol en directo · Evento 118,Deporte en directo,Fútbol,Licenciado,113,2025-04-11
+K0119,Rumbo a Nébula,Documental,Sociedad,Licenciado,59,2025-09-28
+K0120,La caída de Sierra Negra,Documental,Sociedad,Original NébulaPlay,72,2025-11-07
+K0121,La noche de Cartagena,Serie,Thriller,Licenciado,47,2025-01-02
+K0122,El secreto de Sierra Negra,Película,Comedia,Licenciado,92,2026-07-02
+K0123,Crónicas de Cartagena,Película,Animación,Original NébulaPlay,93,2024-06-01
+K0124,La noche de Lisboa,Película,Animación,Licenciado,116,2025-09-05
+K0125,Operación Nébula,Película,Animación,Licenciado,119,2025-06-03
+K0126,Crónicas de Lisboa,Serie,Ciencia ficción,Licenciado,32,2026-01-02
+K0127,Rumbo a Sierra Negra,Serie,True crime,Original NébulaPlay,45,2025-09-15
+K0128,El último Sierra Negra,Película,Terror,Licenciado,127,2024-06-01
+K0129,La caída de Lisboa,Serie,Thriller,Licenciado,44,2024-06-01
+K0130,La sombra de Las Islas,Película,Acción,Licenciado,123,2025-06-09
+K0131,Proyecto Tormenta,Serie,Thriller,Original NébulaPlay,54,2025-02-22
+K0132,El último Cobalto,Serie,True crime,Licenciado,37,2026-01-02
+K0133,Rumbo a Madrid 2049,Serie,True crime,Licenciado,41,2026-07-30
+K0134,La caída de Medianoche,Película,Drama,Licenciado,115,2026-06-23
+K0135,La noche de Nébula,Serie,Thriller,Licenciado,48,2025-12-06
+K0136,Más allá de Atlántida,Película,Drama,Licenciado,133,2025-03-23
+K0137,La noche de Mercurio,Serie,Drama,Licenciado,54,2024-06-01
+K0138,Más allá de Las Cumbres,Película,Terror,Licenciado,123,2025-09-17
+K0139,Crónicas de Orión,Película,Drama,Licenciado,127,2024-06-01
+K0140,Más allá de Faro,Serie,Comedia,Licenciado,59,2025-06-16
+K0141,La caída de Aurora,Película,Drama,Original NébulaPlay,105,2025-10-21
+K0142,La sombra de Faro,Película,Acción,Original NébulaPlay,137,2024-06-01
+K0143,Baloncesto en directo · Evento 143,Deporte en directo,Baloncesto,Licenciado,118,2024-06-01
+K0144,Operación Medianoche,Serie,Thriller,Original NébulaPlay,60,2026-07-22
+K0145,La caída de Orión,Documental,Sociedad,Licenciado,52,2024-06-01
+K0146,Los hijos de Tormenta,Serie,Comedia,Licenciado,42,2024-06-01
+K0147,Tenis en directo · Evento 147,Deporte en directo,Tenis,Licenciado,100,2024-06-01
+K0148,La noche de Las Cumbres,Serie,Thriller,Licenciado,56,2026-01-01
+K0149,Rumbo a Tormenta,Serie,Ciencia ficción,Licenciado,54,2025-10-21
+K0150,Proyecto Orión,Serie,Ciencia ficción,Licenciado,45,2024-06-01
+K0151,El último Las Islas,Documental,Sociedad,Licenciado,86,2024-06-01
+K0152,Más allá de Sierra Negra,Película,Acción,Original NébulaPlay,123,2024-06-01
+K0153,Tenis en directo · Evento 153,Deporte en directo,Tenis,Licenciado,103,2025-08-21
+K0154,Código Sierra Negra,Serie,Drama,Original NébulaPlay,43,2024-06-01
+K0155,La caída de Tormenta,Documental,Sociedad,Licenciado,75,2025-08-10
+K0156,Los hijos de Las Islas,Serie,Ciencia ficción,Original NébulaPlay,58,2025-02-16
+K0157,El secreto de Faro,Serie,Comedia,Licenciado,52,2026-04-25
+K0158,La noche de Valparaíso,Película,Acción,Licenciado,126,2024-06-01
+K0159,El último Orión,Serie,Ciencia ficción,Licenciado,40,2024-06-01
+K0160,Código Aurora,Película,Comedia,Licenciado,138,2024-06-01
+K0161,Rumbo a Faro,Película,Acción,Original NébulaPlay,85,2025-12-19
+K0162,Los hijos de Mercurio,Serie,Drama,Licenciado,36,2024-06-01
+K0163,Rumbo a Cobalto,Serie,Ciencia ficción,Licenciado,34,2024-06-01
+K0164,El último Madrid 2049,Serie,Thriller,Licenciado,38,2025-08-25
+K0165,La caída de Nébula,Serie,Comedia,Original NébulaPlay,34,2026-05-11
+K0166,Tenis en directo · Evento 166,Deporte en directo,Tenis,Licenciado,109,2025-12-24
+K0167,La sombra de Aurora,Película,Animación,Licenciado,89,2026-05-03
+K0168,Más allá de Valparaíso,Serie,Ciencia ficción,Original NébulaPlay,60,2024-06-01
+K0169,El secreto de Medianoche,Película,Comedia,Licenciado,97,2025-02-09
+K0170,El secreto de Lisboa,Serie,True crime,Original NébulaPlay,44,2025-12-16
+K0171,Los hijos de Valparaíso,Película,Terror,Licenciado,87,2024-06-01
+K0172,Los hijos de Cobalto,Serie,Thriller,Licenciado,52,2026-02-08
+K0173,Más allá de Andrómeda,Película,Drama,Licenciado,93,2025-03-31
+K0174,Código Atlántida,Película,Comedia,Licenciado,106,2026-02-15
+K0175,Operación Las Cumbres,Serie,Ciencia ficción,Licenciado,54,2026-01-31
+K0176,Proyecto Las Cumbres,Documental,Historia,Licenciado,40,2025-02-05
+K0177,Operación Cartagena,Película,Terror,Licenciado,104,2024-06-01
+K0178,Más allá de Lisboa,Película,Terror,Licenciado,102,2026-01-25
+K0179,Proyecto Cartagena,Serie,Drama,Licenciado,50,2025-02-18
+K0180,La noche de Aurora,Serie,Drama,Licenciado,49,2024-06-01
+K0181,El secreto de Las Islas,Serie,True crime,Original NébulaPlay,33,2026-07-17
+K0182,Más allá de Nébula,Serie,True crime,Original NébulaPlay,54,2025-06-22
+K0183,El secreto de Cobalto,Serie,True crime,Licenciado,59,2026-06-01
+K0184,Más allá de Cobalto,Película,Comedia,Licenciado,120,2025-05-05
+K0185,El secreto de Cartagena,Serie,Thriller,Licenciado,58,2025-10-01
+K0186,Proyecto Lisboa,Película,Comedia,Original NébulaPlay,126,2025-03-06
+K0187,El último Cartagena,Serie,Ciencia ficción,Licenciado,48,2024-06-01
+K0188,La sombra de Atlántida,Película,Terror,Licenciado,97,2024-06-01
+K0189,Más allá de Tormenta,Serie,Thriller,Licenciado,43,2025-05-15
+K0190,Crónicas de Tormenta,Documental,Naturaleza,Licenciado,44,2025-05-13
+K0191,El último Valparaíso,Documental,Naturaleza,Licenciado,69,2025-06-24
+K0192,Código Las Islas,Película,Acción,Licenciado,93,2025-05-16
+K0193,Los hijos de Orión,Serie,Ciencia ficción,Licenciado,34,2024-06-01
+K0194,El último Nébula,Serie,Comedia,Licenciado,30,2025-09-19
+K0195,El último Atlántida,Película,Drama,Licenciado,102,2024-06-01
+K0196,La sombra de Tormenta,Película,Terror,Licenciado,134,2026-07-04
+K0197,Proyecto Valparaíso,Serie,Comedia,Licenciado,46,2025-07-15
+K0198,La noche de Neón,Película,Terror,Licenciado,85,2025-09-17
+K0199,El secreto de Orión,Serie,True crime,Licenciado,59,2025-01-30
+K0200,Operación Tormenta,Película,Acción,Licenciado,132,2024-06-01
+K0201,Rumbo a Andrómeda,Película,Drama,Licenciado,115,2025-02-02
+K0202,La caída de Cartagena,Documental,Naturaleza,Licenciado,50,2024-06-01
+K0203,La sombra de Las Cumbres,Serie,Thriller,Licenciado,30,2024-06-01
+K0204,El secreto de Madrid 2049,Serie,Ciencia ficción,Original NébulaPlay,51,2025-03-15
+K0205,El último Las Cumbres,Serie,Ciencia ficción,Original NébulaPlay,48,2026-02-12
+K0206,Crónicas de Madrid 2049,Serie,Thriller,Licenciado,50,2024-06-01
+K0207,Tenis en directo · Evento 207,Deporte en directo,Tenis,Original NébulaPlay,116,2026-04-03
+K0208,Rumbo a Neón,Documental,Sociedad,Licenciado,47,2024-06-01
+K0209,Crónicas de Medianoche,Película,Comedia,Licenciado,100,2024-06-01
+K0210,La sombra de Neón,Serie,Drama,Licenciado,47,2026-08-07
+K0211,La caída de Andrómeda,Serie,Ciencia ficción,Licenciado,53,2025-07-09
+K0212,Baloncesto en directo · Evento 212,Deporte en directo,Baloncesto,Licenciado,107,2024-06-01
+K0213,Rumbo a Lisboa,Serie,True crime,Licenciado,32,2024-06-01
+K0214,Crónicas de Neón,Serie,Drama,Original NébulaPlay,57,2026-06-11
+K0215,Proyecto Aurora,Película,Terror,Licenciado,104,2026-06-13
+K0216,La noche de Tormenta,Serie,Thriller,Original NébulaPlay,48,2025-05-12
+K0217,Los hijos de Faro,Serie,Comedia,Licenciado,40,2026-07-11
+K0218,Proyecto Atlántida,Serie,Comedia,Original NébulaPlay,51,2024-06-01
+K0219,El secreto de Tormenta,Película,Acción,Licenciado,110,2025-09-04
+K0220,Crónicas de Valparaíso,Película,Drama,Licenciado,131,2024-06-01
+K0221,El último Aurora,Documental,Sociedad,Licenciado,81,2026-06-14
+K0222,Proyecto Nébula,Película,Drama,Licenciado,131,2024-06-01
+K0223,Operación Neón,Serie,Comedia,Original NébulaPlay,32,2026-03-23
+K0224,El último Faro,Serie,Ciencia ficción,Original NébulaPlay,48,2026-07-25
+K0225,Proyecto Faro,Película,Animación,Licenciado,132,2025-05-09
+K0226,La sombra de Orión,Serie,True crime,Licenciado,55,2024-06-01
+K0227,El secreto de Andrómeda,Película,Animación,Licenciado,90,2025-12-04
+K0228,La noche de Cobalto,Película,Acción,Licenciado,85,2026-06-18
+K0229,Fútbol en directo · Evento 229,Deporte en directo,Fútbol,Licenciado,98,2025-06-19
+K0230,Operación Las Islas,Serie,Comedia,Licenciado,43,2024-06-01
+K0231,Más allá de Medianoche,Serie,Drama,Original NébulaPlay,31,2025-05-06
+K0232,La caída de Las Cumbres,Película,Terror,Licenciado,118,2025-07-24
+K0233,Más allá de Orión,Serie,Comedia,Original NébulaPlay,39,2024-06-01
+K0234,Operación Valparaíso,Serie,Drama,Licenciado,53,2025-10-20
+K0235,Proyecto Mercurio 2,Documental,Naturaleza,Licenciado,58,2026-01-12
+K0236,La noche de Orión 2,Película,Comedia,Licenciado,101,2025-03-04
+K0237,Crónicas de Nébula 2,Serie,Comedia,Licenciado,39,2025-01-16
+K0238,Crónicas de Sierra Negra 2,Serie,Ciencia ficción,Licenciado,32,2025-06-17
+K0239,Código Andrómeda 2,Documental,Historia,Licenciado,42,2024-06-01
+K0240,La caída de Neón 2,Película,Acción,Licenciado,127,2026-03-21
+K0241,Baloncesto en directo · Evento 241,Deporte en directo,Baloncesto,Licenciado,117,2025-08-21
+K0242,Rumbo a Las Cumbres 2,Película,Comedia,Licenciado,120,2024-06-01
+K0243,Código Neón 2,Serie,Thriller,Licenciado,34,2025-05-17
+K0244,Los hijos de Madrid 2049 2,Serie,Ciencia ficción,Licenciado,36,2025-01-06
+K0245,La caída de Madrid 2049 2,Serie,Ciencia ficción,Licenciado,57,2026-03-07
+K0246,La sombra de Lisboa 2,Película,Animación,Licenciado,123,2025-10-25
+K0247,Proyecto Madrid 2049 2,Serie,True crime,Original NébulaPlay,40,2025-05-16
+K0248,Código Cartagena 2,Serie,Ciencia ficción,Licenciado,43,2026-01-23
+K0249,La sombra de Madrid 2049 2,Serie,True crime,Licenciado,51,2025-12-21
+K0250,La sombra de Andrómeda 2,Película,Acción,Licenciado,88,2025-08-31
+K0251,La caída de Las Islas 2,Serie,Comedia,Original NébulaPlay,36,2024-06-01
+K0252,El secreto de Nébula 2,Documental,Sociedad,Licenciado,44,2026-06-21
+K0253,La sombra de Sierra Negra 2,Serie,Comedia,Licenciado,58,2026-07-11
+K0254,La sombra de Nébula 2,Documental,Sociedad,Licenciado,65,2024-06-01
+K0255,La caída de Cobalto 2,Documental,Naturaleza,Licenciado,88,2024-06-01
+K0256,Operación Sierra Negra 2,Documental,Historia,Licenciado,80,2025-08-29
+K0257,Los hijos de Las Cumbres 2,Serie,Ciencia ficción,Licenciado,30,2025-05-17
+K0258,Código Orión 2,Documental,Historia,Licenciado,75,2025-10-14
+K0259,Código Las Cumbres 2,Serie,Drama,Original NébulaPlay,39,2025-06-13
+K0260,La sombra de Valparaíso 2,Serie,Comedia,Licenciado,57,2024-06-01
+K0261,El secreto de Neón 2,Serie,True crime,Licenciado,34,2025-07-24
+K0262,Código Madrid 2049 2,Película,Comedia,Licenciado,124,2024-06-01
+K0263,Rumbo a Valparaíso 2,Serie,Thriller,Original NébulaPlay,42,2024-06-01
+K0264,Tenis en directo · Evento 264,Deporte en directo,Tenis,Licenciado,113,2025-05-19
+K0265,Código Valparaíso 2,Serie,Ciencia ficción,Licenciado,51,2026-02-27
+K0266,Operación Orión 2,Película,Comedia,Licenciado,139,2024-06-01
+K0267,Más allá de Mercurio 2,Documental,Sociedad,Licenciado,44,2024-06-01
+K0268,El último Mercurio 2,Serie,Ciencia ficción,Original NébulaPlay,48,2026-06-05
+K0269,Código Lisboa 2,Película,Terror,Licenciado,110,2025-01-31
+K0270,Código Faro 2,Película,Terror,Original NébulaPlay,95,2024-06-01
+K0271,Código Nébula 2,Película,Acción,Licenciado,85,2025-05-02
+K0272,Rumbo a Atlántida 2,Película,Terror,Licenciado,137,2025-04-16
+K0273,Crónicas de Aurora 2,Documental,Sociedad,Original NébulaPlay,87,2025-05-30
+K0274,Los hijos de Aurora 2,Película,Acción,Licenciado,118,2025-01-20
+K0275,Más allá de Las Islas 2,Película,Drama,Licenciado,120,2024-06-01
+K0276,El último Neón 2,Serie,Ciencia ficción,Licenciado,42,2026-01-25
+K0277,Código Tormenta 2,Serie,Thriller,Licenciado,36,2025-03-20
+K0278,Los hijos de Andrómeda 2,Serie,Drama,Original NébulaPlay,46,2026-04-22
+K0279,La noche de Madrid 2049 2,Documental,Historia,Original NébulaPlay,54,2025-02-26
+K0280,Los hijos de Sierra Negra 2,Serie,Comedia,Licenciado,53,2025-04-27
+K0281,El último Medianoche 2,Documental,Naturaleza,Licenciado,66,2026-01-16
+K0282,Proyecto Andrómeda 2,Serie,Thriller,Licenciado,41,2024-06-01
+K0283,Rumbo a Medianoche 2,Serie,Comedia,Licenciado,53,2025-02-21
+K0284,Código Cobalto 2,Serie,Thriller,Licenciado,34,2025-01-02
+K0285,La caída de Valparaíso 2,Serie,Thriller,Licenciado,41,2026-02-26
+K0286,Operación Lisboa 2,Serie,Drama,Original NébulaPlay,32,2026-05-17
+K0287,Operación Mercurio 2,Serie,Drama,Licenciado,54,2025-04-18
+K0288,Rumbo a Las Islas 2,Película,Terror,Original NébulaPlay,101,2024-06-01
+K0289,El secreto de Las Cumbres 2,Serie,True crime,Licenciado,32,2026-01-15
+K0290,Los hijos de Lisboa 2,Película,Comedia,Licenciado,110,2024-06-01
+K0291,Motor en directo · Evento 291,Deporte en directo,Motor,Licenciado,112,2025-07-28
+K0292,Crónicas de Las Islas 2,Serie,Drama,Original NébulaPlay,51,2025-01-03
+K0293,La caída de Faro 2,Película,Animación,Licenciado,126,2024-06-01
+K0294,Motor en directo · Evento 294,Deporte en directo,Motor,Licenciado,112,2025-05-27
+K0295,Crónicas de Atlántida 2,Película,Drama,Licenciado,140,2024-06-01
+K0296,Rumbo a Aurora 2,Película,Animación,Original NébulaPlay,88,2024-06-01
+K0297,Los hijos de Nébula 2,Película,Terror,Original NébulaPlay,100,2024-06-01
+K0298,La noche de Las Islas 2,Serie,Ciencia ficción,Licenciado,38,2026-08-14
+K0299,Los hijos de Atlántida 2,Película,Comedia,Licenciado,102,2026-03-28
+K0300,La sombra de Cobalto 2,Documental,Historia,Licenciado,82,2025-01-07
+K0301,Tenis en directo · Evento 301,Deporte en directo,Tenis,Licenciado,103,2024-06-01
+K0302,Proyecto Las Islas 2,Película,Animación,Licenciado,116,2024-06-01
+K0303,Rumbo a Orión 2,Serie,Drama,Licenciado,34,2025-05-06
+K0304,Crónicas de Faro 2,Película,Animación,Licenciado,90,2025-09-16
+K0305,Tenis en directo · Evento 305,Deporte en directo,Tenis,Licenciado,119,2025-10-17
+K0306,Baloncesto en directo · Evento 306,Deporte en directo,Baloncesto,Licenciado,115,2024-06-01
+K0307,El secreto de Atlántida 2,Serie,Comedia,Licenciado,37,2026-03-08
+K0308,Fútbol en directo · Evento 308,Deporte en directo,Fútbol,Licenciado,99,2024-06-01
+K0309,El secreto de Mercurio 2,Película,Acción,Licenciado,117,2024-06-01
+K0310,Operación Faro 2,Documental,Naturaleza,Licenciado,81,2025-07-06
+K0311,La noche de Andrómeda 2,Serie,Drama,Licenciado,45,2025-12-25
+K0312,Motor en directo · Evento 312,Deporte en directo,Motor,Licenciado,118,2025-05-21
+K0313,Proyecto Neón 2,Película,Acción,Licenciado,91,2024-06-01
+K0314,La sombra de Mercurio 2,Serie,Comedia,Licenciado,53,2025-09-20
+K0315,Rumbo a Mercurio 2,Película,Drama,Licenciado,95,2024-06-01
+K0316,Código Mercurio 2,Serie,Comedia,Original NébulaPlay,50,2026-04-02
+K0317,Crónicas de Las Cumbres 2,Película,Comedia,Licenciado,130,2025-06-26
+K0318,Rumbo a Cartagena 2,Película,Terror,Licenciado,105,2026-08-21
+K0319,Operación Cobalto 2,Película,Terror,Licenciado,115,2026-02-07
+K0320,Crónicas de Mercurio 2,Documental,Historia,Licenciado,74,2024-06-01
+K0321,La noche de Atlántida 2,Película,Acción,Original NébulaPlay,108,2024-06-01
+K0322,Operación Madrid 2049 2,Serie,True crime,Licenciado,41,2026-07-12
+K0323,La noche de Faro 2,Película,Acción,Licenciado,107,2024-06-01
+K0324,El secreto de Aurora 2,Película,Comedia,Licenciado,102,2026-07-07
+K0325,Los hijos de Neón 2,Serie,Drama,Original NébulaPlay,32,2024-06-01
+K0326,Crónicas de Cobalto 2,Serie,Comedia,Licenciado,42,2024-06-01
+K0327,Proyecto Sierra Negra 2,Película,Drama,Licenciado,124,2026-07-16
+K0328,El secreto de Valparaíso 2,Documental,Naturaleza,Original NébulaPlay,55,2025-01-18
+K0329,Operación Aurora 2,Documental,Naturaleza,Licenciado,72,2024-06-01
+K0330,Operación Andrómeda 2,Serie,Drama,Licenciado,49,2026-03-05
+K0331,El último Andrómeda 2,Serie,True crime,Licenciado,41,2026-01-18
+K0332,El último Tormenta 2,Documental,Historia,Licenciado,64,2025-02-28
+K0333,Código Medianoche 2,Película,Animación,Licenciado,99,2025-07-23
+K0334,Más allá de Aurora 2,Documental,Historia,Licenciado,51,2024-06-01
+K0335,La noche de Medianoche 2,Película,Drama,Licenciado,100,2024-06-01
+K0336,Los hijos de Medianoche 2,Serie,Thriller,Licenciado,36,2026-06-23
+K0337,Más allá de Madrid 2049 2,Película,Drama,Licenciado,121,2024-06-01
+K0338,Operación Atlántida 2,Película,Animación,Licenciado,128,2025-05-26
+K0339,Proyecto Cobalto 2,Documental,Sociedad,Licenciado,88,2025-11-14
+K0340,La caída de Mercurio 2,Serie,Comedia,Licenciado,59,2025-10-08
+K0341,Los hijos de Cartagena 2,Serie,True crime,Licenciado,58,2024-06-01
+K0342,Proyecto Medianoche 2,Película,Animación,Licenciado,138,2024-06-01
+K0343,Crónicas de Andrómeda 2,Serie,Drama,Licenciado,34,2024-06-01
+K0344,La sombra de Medianoche 2,Película,Terror,Licenciado,102,2025-09-04
+K0345,Fútbol en directo · Evento 345,Deporte en directo,Fútbol,Licenciado,120,2024-06-01
+K0346,La caída de Atlántida 2,Película,Animación,Licenciado,101,2024-06-01
+K0347,Más allá de Neón 2,Película,Animación,Licenciado,132,2024-06-01
+K0348,Fútbol en directo · Evento 348,Deporte en directo,Fútbol,Licenciado,117,2025-01-29
+K0349,El último Lisboa 2,Película,Animación,Licenciado,136,2026-02-05
+K0350,Tenis en directo · Evento 350,Deporte en directo,Tenis,Licenciado,118,2026-02-07
+K0351,Más allá de Cartagena 2,Película,Animación,Licenciado,125,2024-06-01
+K0352,La sombra de Cartagena 2,Película,Acción,Licenciado,115,2026-01-15
+K0353,La noche de Sierra Negra 2,Serie,Thriller,Licenciado,59,2025-03-07
+K0354,Rumbo a Nébula 2,Serie,Drama,Licenciado,38,2025-07-09
+K0355,La caída de Sierra Negra 2,Película,Drama,Licenciado,131,2025-07-09
+K0356,La noche de Cartagena 2,Serie,Comedia,Original NébulaPlay,50,2025-06-06
+K0357,El secreto de Sierra Negra 2,Serie,Comedia,Licenciado,48,2025-10-09
+K0358,Crónicas de Cartagena 2,Película,Drama,Original NébulaPlay,113,2024-06-01
+K0359,La noche de Lisboa 2,Película,Animación,Licenciado,99,2026-04-14
+K0360,Operación Nébula 2,Serie,Ciencia ficción,Licenciado,32,2024-06-01
+K0361,Crónicas de Lisboa 2,Serie,Ciencia ficción,Licenciado,43,2025-02-28
+K0362,Rumbo a Sierra Negra 2,Película,Terror,Licenciado,114,2025-09-01
+K0363,El último Sierra Negra 2,Serie,Comedia,Original NébulaPlay,34,2025-05-05
+K0364,La caída de Lisboa 2,Película,Animación,Original NébulaPlay,102,2024-06-01
+K0365,La sombra de Las Islas 2,Serie,Drama,Licenciado,37,2026-07-26
+K0366,Proyecto Tormenta 2,Documental,Naturaleza,Licenciado,51,2024-06-01
+K0367,El último Cobalto 2,Serie,True crime,Licenciado,54,2024-06-01
+K0368,Rumbo a Madrid 2049 2,Serie,Drama,Licenciado,41,2024-06-01
+K0369,La caída de Medianoche 2,Serie,Thriller,Licenciado,53,2026-03-16
+K0370,La noche de Nébula 2,Película,Comedia,Original NébulaPlay,117,2024-06-01
+K0371,Tenis en directo · Evento 371,Deporte en directo,Tenis,Licenciado,117,2025-09-04
+K0372,Más allá de Atlántida 2,Serie,Drama,Original NébulaPlay,59,2026-02-23
+K0373,La noche de Mercurio 2,Serie,True crime,Licenciado,33,2024-06-01
+K0374,Más allá de Las Cumbres 2,Serie,Drama,Licenciado,39,2025-04-28
+K0375,Crónicas de Orión 2,Película,Acción,Licenciado,127,2025-02-11
+K0376,Más allá de Faro 2,Serie,Comedia,Original NébulaPlay,49,2025-08-24
+K0377,Baloncesto en directo · Evento 377,Deporte en directo,Baloncesto,Licenciado,116,2024-06-01
+K0378,La caída de Aurora 2,Serie,Comedia,Original NébulaPlay,52,2025-10-11
+K0379,La sombra de Faro 2,Película,Drama,Licenciado,86,2026-07-24
+K0380,Operación Medianoche 2,Película,Animación,Licenciado,125,2025-09-07
+K0381,La caída de Orión 2,Película,Drama,Licenciado,102,2024-06-01
+K0382,Los hijos de Tormenta 2,Serie,True crime,Original NébulaPlay,57,2026-02-14
+K0383,La noche de Las Cumbres 2,Documental,Historia,Licenciado,74,2025-08-07
+K0384,Rumbo a Tormenta 2,Película,Acción,Original NébulaPlay,120,2026-03-12
+K0385,Proyecto Orión 2,Documental,Sociedad,Original NébulaPlay,73,2026-08-04
+K0386,El último Las Islas 2,Serie,Drama,Licenciado,38,2026-05-13
+K0387,Más allá de Sierra Negra 2,Película,Terror,Licenciado,124,2026-04-27
+K0388,Código Sierra Negra 2,Película,Drama,Licenciado,123,2025-12-26
+K0389,La caída de Tormenta 2,Documental,Sociedad,Licenciado,81,2024-06-01
+K0390,Los hijos de Las Islas 2,Serie,Thriller,Licenciado,55,2026-02-21
+K0391,El secreto de Faro 2,Documental,Naturaleza,Licenciado,44,2024-06-01
+K0392,La noche de Valparaíso 2,Película,Drama,Licenciado,88,2024-06-01
+K0393,El último Orión 2,Documental,Naturaleza,Licenciado,54,2026-03-28
+K0394,Código Aurora 2,Película,Terror,Licenciado,103,2024-06-01
+K0395,Rumbo a Faro 2,Película,Acción,Original NébulaPlay,133,2024-06-01
+K0396,Los hijos de Mercurio 2,Película,Drama,Licenciado,110,2025-12-08
+K0397,Rumbo a Cobalto 2,Serie,Ciencia ficción,Licenciado,35,2026-01-19
+K0398,El último Madrid 2049 2,Serie,Thriller,Licenciado,40,2025-06-30
+K0399,La caída de Nébula 2,Película,Terror,Original NébulaPlay,87,2025-08-19
